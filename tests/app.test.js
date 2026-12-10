@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import demoRoadmap from "../radar/data/ai-sdlc.json";
+import humanRadar from "../radar/data/human.json";
 
 describe("app startup", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it("loads the hash-selected roadmap and renders the chart", async () => {
+  it("loads the hash-selected radar and renders the chart", async () => {
     document.body.innerHTML = `
       <select id="data-source">
-        <option value="demo">demo</option>
+        <option value="ios-android-kmp">iOS, Android &amp; KMP</option>
         <option value="human">human</option>
         <option value="claude-playbook">Claude playbook</option>
       </select>
@@ -25,7 +25,7 @@ describe("app startup", () => {
     });
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: () => Promise.resolve(demoRoadmap),
+      json: () => Promise.resolve(humanRadar),
     });
     const audio = { load: vi.fn() };
     vi.stubGlobal(
@@ -44,7 +44,7 @@ describe("app startup", () => {
     expect(fetchMock).toHaveBeenCalledWith("./data/human.json");
     expect(document.querySelector("#data-source").value).toBe("human");
     expect(document.querySelectorAll(".radar-point")).toHaveLength(
-      demoRoadmap.items.length,
+      humanRadar.items.length,
     );
     expect(audio.preload).toBe("auto");
     expect(audio.load).toHaveBeenCalledOnce();

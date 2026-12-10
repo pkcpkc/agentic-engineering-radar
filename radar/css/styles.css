@@ -335,6 +335,50 @@ h1 span {
   font: 500 11px var(--mono);
 }
 
+.radar-filter-option {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+}
+
+.radar-filter-shape {
+  fill: #0b180b;
+  stroke: #3f7a2a;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.radar-filter-label {
+  fill: #9fc797;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.radar-filter-option:hover .radar-filter-shape {
+  fill: #163016;
+  stroke: #70eb2e;
+}
+
+.radar-filter-option.is-active .radar-filter-shape {
+  fill: #2c5a1c;
+  stroke: #91ff48;
+}
+
+.radar-filter-option.is-active .radar-filter-label {
+  fill: #e6ffd9;
+}
+
+.radar-filter-option:focus-visible .radar-filter-shape {
+  stroke: #91ff48;
+  stroke-width: 2.5;
+}
+
+.radar-point.is-filtered-out {
+  display: none;
+}
+
 .radar-stage-label {
   fill: #9fc797;
   font: 500 13px "Manrope", sans-serif;

@@ -7,15 +7,20 @@ import {
   LONG_LABEL_STAGE_CLEARANCE_DEGREES,
   OUTER_LABEL_RADIUS,
   OUTER_RING_RADIUS,
+  FILTER_ALL_RADIUS,
+  FILTER_RING_RADIUS,
+  FILTER_SEGMENT_GAP_DEGREES,
+  LANE_POSITIONS,
   RADAR_CORE_RADIUS,
   RADAR_SWEEP_DURATION_MS,
+  SINGLE_LANE_MAX_ITEMS,
   RING_BOUNDS,
   RING_RADII,
   SECTOR_GRADIENTS,
   STAGE_MARKER_COLORS,
   SWEEP_ANCHOR_STAGE_ID,
 } from "./radar-constants.js";
-import { STATUSES } from "./roadmap.js";
+import { ALL_FILTER, STATUSES, itemMatchesFilter, resolveFilter } from "./radar.js";
 import { playSonarPing, preloadSonarPing } from "./radar-sound.js";
 
 function polarPoint(radius, angleDegrees) {
@@ -98,7 +103,14 @@ function stageCenterAngle(index, sectorAngle) {
   return FIRST_STAGE_START + index * sectorAngle + sectorAngle / 2;
 }
 
-export function createRadarSvg(data, showItemCard, hideItemCard) {
+export function createRadarSvg(
+  data,
+  showItemCard,
+  hideItemCard,
+  { filter: initialFilter = ALL_FILTER, onFilterChange } = {},
+) {
+  const hasFilters = Array.isArray(data.filters) && data.filters.length > 0;
+  const coreRadius = hasFilters ? FILTER_RING_RADIUS : RADAR_CORE_RADIUS;
   const sectorAngle = 360 / data.stages.length;
   const stageHeadings = data.stages.map((stage, index) => {
     const nameParts = stage.name.split(" & ");
@@ -115,7 +127,7 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
     class: "radar-svg is-scanning",
     viewBox: `${INITIAL_VIEW_BOX.x} ${INITIAL_VIEW_BOX.y} ${INITIAL_VIEW_BOX.size} ${INITIAL_VIEW_BOX.size}`,
     role: "img",
-    "aria-label": `AI-native SDLC radar with ${data.stages.length} stage quadrants.`,
+    "aria-label": `Agentic Engineering radar with ${data.stages.length} stage quadrants.`,
   });
   preloadSonarPing(svg.ownerDocument?.defaultView);
   const definitions = createSvgElement("defs");
@@ -260,12 +272,12 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
 
   for (const status of STATUSES) {
     const [innerRadius, outerRadius] = RING_BOUNDS[status];
-    const memoryIndex = data.stages.findIndex(
-      (stage) => stage.id === "agent-memory",
+    const contextIndex = data.stages.findIndex(
+      (stage) => stage.id === "agent-context",
     );
     const labelAngle =
-      memoryIndex >= 0
-        ? FIRST_STAGE_START + (memoryIndex + 1) * sectorAngle
+      contextIndex >= 0
+        ? FIRST_STAGE_START + (contextIndex + 1) * sectorAngle
         : -27;
     const labelRadius = (innerRadius + outerRadius) / 2;
     const labelPoint = polarPoint(labelRadius, labelAngle);
@@ -290,25 +302,27 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
     content.append(label);
   }
 
-  content.append(
-    createSvgElement("circle", {
-      cx: 500,
-      cy: 500,
-      r: RADAR_CORE_RADIUS,
-      class: "radar-core",
-    }),
-    createSvgElement(
-      "text",
-      {
-        x: 500,
-        y: 500,
-        class: "radar-core-label",
-        "text-anchor": "middle",
-        "dominant-baseline": "middle",
-      },
-      "AI SDLC",
-    ),
-  );
+  if (!hasFilters) {
+    content.append(
+      createSvgElement("circle", {
+        cx: 500,
+        cy: 500,
+        r: RADAR_CORE_RADIUS,
+        class: "radar-core",
+      }),
+      createSvgElement(
+        "text",
+        {
+          x: 500,
+          y: 500,
+          class: "radar-core-label",
+          "text-anchor": "middle",
+          "dominant-baseline": "middle",
+        },
+        "Agentic",
+      ),
+    );
+  }
 
   const sweep = createSvgElement("g", {
     class: "radar-sweep is-scanning",
@@ -324,11 +338,11 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
   sweep.style.setProperty("--sweep-start-angle", `${sweepStartAngle}deg`);
   sweep.style.setProperty("--sweep-end-angle", `${sweepStartAngle + 360}deg`);
   const sweepEnd = polarPoint(OUTER_RING_RADIUS, 0);
-  const beamStart = polarPoint(RADAR_CORE_RADIUS, 0);
+  const beamStart = polarPoint(coreRadius, 0);
   const sweepTrail = createSvgElement("g", { class: "radar-sweep-trail" });
   sweepTrail.append(
     createSvgElement("path", {
-      d: annularSectorPath(RADAR_CORE_RADIUS, OUTER_RING_RADIUS, -24, 0),
+      d: annularSectorPath(coreRadius, OUTER_RING_RADIUS, -24, 0),
       class: "radar-sweep-wedge",
       fill: "url(#radar-sweep-gradient)",
     }),
@@ -383,101 +397,231 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
       startSweep();
     }
   });
-  content.append(sweepTrigger);
+  if (!hasFilters) content.append(sweepTrigger);
 
+  const pointsById = new Map();
   for (const stage of data.stages) {
     const stageIndex = data.stages.findIndex((entry) => entry.id === stage.id);
-    const stageStart = FIRST_STAGE_START + stageIndex * sectorAngle;
-    const stageSpan = sectorAngle;
     const stageItems = data.items.filter((item) => item.stage === stage.id);
+    // Numbers count every item in the stage, so they stay the same under every filter.
     const indexById = new Map(stageItems.map((item, index) => [item.id, index + 1]));
-    const byStatus = new Map();
 
     for (const item of stageItems) {
-      if (!byStatus.has(item.status)) byStatus.set(item.status, []);
-      byStatus.get(item.status).push(item);
-    }
-
-    for (const [status, items] of byStatus) {
-      const [innerRadius, outerRadius] = RING_BOUNDS[status];
-      items.forEach((item, index) => {
-        const baseAngle = stageStart + (stageSpan * (index + 1)) / (items.length + 1);
-        const angle =
-          items.length === 1 && item.name.length > 24
-            ? baseAngle + LONG_LABEL_STAGE_CLEARANCE_DEGREES
-            : baseAngle;
-        const radius = (innerRadius + outerRadius) / 2;
-        const point = polarPoint(radius, angle);
-        const group = createSvgElement("g", {
-          class: `radar-point ${item.status} is-scanning`,
-          "data-stage-index": stageIndex,
-          "data-status": item.status,
-          transform: `translate(${point.x} ${point.y})`,
-          role: "button",
-          tabindex: 0,
-          "aria-label": `Show details for ${item.name}, ${item.status}`,
-        });
-        const revealAngle = ((angle - sweepStartAngle) % 360 + 360) % 360;
-        group.style.setProperty(
-          "--reveal-delay",
-          `${(revealAngle / 360) * RADAR_SWEEP_DURATION_MS}ms`,
-        );
-        points.push(group);
-        group.addEventListener("animationend", (event) => {
-          if (event.animationName !== "radar-point-reveal") return;
-          group.classList.add("is-revealed");
-          group.classList.remove("is-scanning");
-        });
-        const itemLabel = createSvgElement("text", {
-          class: "radar-point-label",
-          "text-anchor": "middle",
-          "dominant-baseline": "central",
-        });
-        setPointLabel(itemLabel, item.name, angle, 19);
-        itemLabels.push({ element: itemLabel, text: item.name, angle });
-        const hitArea = createSvgElement("circle", {
-          r: 12,
-          class: "radar-point-hit-area",
-        });
-        const marker = createSvgElement("circle", {
-          r: 6,
-          class: "radar-point-marker",
-          fill: Object.hasOwn(STAGE_MARKER_COLORS, stage.id)
-            ? STAGE_MARKER_COLORS[stage.id]
-            : FALLBACK_MARKER_COLORS[stageIndex % FALLBACK_MARKER_COLORS.length],
-        });
-        group.append(
-          hitArea,
-          marker,
-          createSvgElement(
-            "text",
-            {
-              class: "radar-point-index",
-              x: 0,
-              y: 0,
-              "text-anchor": "middle",
-              "dominant-baseline": "central",
-              stroke: "#102311",
-              "stroke-width": "2.5px",
-              "paint-order": "stroke",
-            },
-            String(indexById.get(item.id)),
-          ),
-          itemLabel,
-        );
-        group.addEventListener("pointerenter", () => showItemCard(item, group));
-        group.addEventListener("pointerleave", hideItemCard);
-        group.addEventListener("focus", () => {
-          showItemCard(item, group);
-          setActiveRing(item.status);
-        });
-        group.addEventListener("blur", () => {
-          hideItemCard();
-          setActiveRing(null);
-        });
-        content.append(group);
+      const group = createSvgElement("g", {
+        class: `radar-point ${item.status} is-scanning`,
+        "data-stage-index": stageIndex,
+        "data-status": item.status,
+        "data-item-id": item.id,
+        role: "button",
+        tabindex: 0,
+        "aria-label": `Show details for ${item.name}, ${item.status}`,
       });
+      points.push(group);
+      group.addEventListener("animationend", (event) => {
+        if (event.animationName !== "radar-point-reveal") return;
+        group.classList.add("is-revealed");
+        group.classList.remove("is-scanning");
+      });
+      const itemLabel = createSvgElement("text", {
+        class: "radar-point-label",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+      });
+      const labelEntry = { element: itemLabel, text: item.name, angle: 0, group };
+      itemLabels.push(labelEntry);
+      const hitArea = createSvgElement("circle", {
+        r: 12,
+        class: "radar-point-hit-area",
+      });
+      const marker = createSvgElement("circle", {
+        r: 6,
+        class: "radar-point-marker",
+        fill: Object.hasOwn(STAGE_MARKER_COLORS, stage.id)
+          ? STAGE_MARKER_COLORS[stage.id]
+          : FALLBACK_MARKER_COLORS[stageIndex % FALLBACK_MARKER_COLORS.length],
+      });
+      group.append(
+        hitArea,
+        marker,
+        createSvgElement(
+          "text",
+          {
+            class: "radar-point-index",
+            x: 0,
+            y: 0,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            stroke: "#102311",
+            "stroke-width": "2.5px",
+            "paint-order": "stroke",
+          },
+          String(indexById.get(item.id)),
+        ),
+        itemLabel,
+      );
+      group.addEventListener("pointerenter", () => showItemCard(item, group));
+      group.addEventListener("pointerleave", hideItemCard);
+      group.addEventListener("focus", () => {
+        showItemCard(item, group);
+        setActiveRing(item.status);
+      });
+      group.addEventListener("blur", () => {
+        hideItemCard();
+        setActiveRing(null);
+      });
+      pointsById.set(item.id, { item, group, labelEntry });
+      content.append(group);
     }
+  }
+
+  function layoutPoints(filterId) {
+    for (const stage of data.stages) {
+      const stageIndex = data.stages.findIndex((entry) => entry.id === stage.id);
+      const stageStart = FIRST_STAGE_START + stageIndex * sectorAngle;
+      const byStatus = new Map();
+      for (const item of data.items) {
+        if (item.stage !== stage.id) continue;
+        const { group } = pointsById.get(item.id);
+        const visible = itemMatchesFilter(item, filterId);
+        group.classList.toggle("is-filtered-out", !visible);
+        group.setAttribute("tabindex", visible ? 0 : -1);
+        if (visible) group.removeAttribute("aria-hidden");
+        else group.setAttribute("aria-hidden", "true");
+        if (!visible) continue;
+        if (!byStatus.has(item.status)) byStatus.set(item.status, []);
+        byStatus.get(item.status).push(item);
+      }
+
+      for (const [status, items] of byStatus) {
+        const [innerRadius, outerRadius] = RING_BOUNDS[status];
+        const useLanes = items.length > SINGLE_LANE_MAX_ITEMS;
+        items.forEach((item, index) => {
+          const baseAngle = stageStart + (sectorAngle * (index + 1)) / (items.length + 1);
+          const angle =
+            items.length === 1 && item.name.length > 24
+              ? baseAngle + LONG_LABEL_STAGE_CLEARANCE_DEGREES
+              : baseAngle;
+          const lane = useLanes ? LANE_POSITIONS[index % LANE_POSITIONS.length] : 0.5;
+          const radius = innerRadius + (outerRadius - innerRadius) * lane;
+          const point = polarPoint(radius, angle);
+          const { group, labelEntry } = pointsById.get(item.id);
+          group.setAttribute("transform", `translate(${point.x} ${point.y})`);
+          const revealAngle = ((angle - sweepStartAngle) % 360 + 360) % 360;
+          group.style.setProperty(
+            "--reveal-delay",
+            `${(revealAngle / 360) * RADAR_SWEEP_DURATION_MS}ms`,
+          );
+          labelEntry.angle = angle;
+          setPointLabel(labelEntry.element, item.name, angle, 19);
+        });
+      }
+    }
+  }
+
+  let activeFilter = resolveFilter(data, initialFilter);
+  layoutPoints(activeFilter);
+
+  const filterOptions = [];
+  if (hasFilters) content.append(createFilterControl());
+  updateFilterControl();
+
+  function createFilterControl() {
+    const control = createSvgElement("g", {
+      class: "radar-filter",
+      role: "radiogroup",
+      "aria-label": "Platform filter",
+    });
+    const segmentAngle = 360 / data.filters.length;
+    const firstStart = -90 - segmentAngle / 2;
+    const innerRadius = FILTER_ALL_RADIUS + 3;
+    const options = [{ id: ALL_FILTER, name: "All" }, ...data.filters];
+    options.forEach((option, index) => {
+      const button = createSvgElement("g", {
+        class: "radar-filter-option",
+        role: "radio",
+        "data-filter": option.id,
+        "aria-label":
+          option.id === ALL_FILTER ? "Show all items" : `Show ${option.name} items`,
+      });
+      let shape;
+      let label;
+      const labelAttributes = {
+        class: "radar-filter-label",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+      };
+      if (option.id === ALL_FILTER) {
+        shape = createSvgElement("circle", { cx: 500, cy: 500, r: FILTER_ALL_RADIUS });
+        label = createSvgElement("text", { x: 500, y: 500, ...labelAttributes }, option.name);
+      } else {
+        const start = firstStart + (index - 1) * segmentAngle + FILTER_SEGMENT_GAP_DEGREES / 2;
+        const end = start + segmentAngle - FILTER_SEGMENT_GAP_DEGREES;
+        shape = createSvgElement("path", {
+          d: annularSectorPath(innerRadius, FILTER_RING_RADIUS, start, end),
+        });
+        // Like the stage headings: the label follows the ring, and runs the other
+        // way on the lower half so it is never upside down.
+        const lowerHalf = Math.sin((((start + end) / 2) * Math.PI) / 180) > 0;
+        const pathId = `radar-filter-path-${option.id}`;
+        definitions.append(
+          createSvgElement("path", {
+            id: pathId,
+            d: arcPath(
+              (innerRadius + FILTER_RING_RADIUS) / 2,
+              lowerHalf ? end : start,
+              lowerHalf ? start : end,
+              lowerHalf ? 0 : 1,
+            ),
+          }),
+        );
+        label = createSvgElement("text", labelAttributes);
+        label.append(
+          createSvgElement("textPath", { href: `#${pathId}`, startOffset: "50%" }, option.name),
+        );
+      }
+      shape.setAttribute("class", "radar-filter-shape");
+      button.append(shape, label);
+      button.addEventListener("click", () => selectFilter(option.id));
+      button.addEventListener("keydown", (event) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (step) {
+          event.preventDefault();
+          const next = options[(index + step + options.length) % options.length];
+          selectFilter(next.id);
+          filterOptions.find((entry) => entry.id === next.id)?.button.focus();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectFilter(option.id);
+        }
+      });
+      filterOptions.push({ id: option.id, button });
+      control.append(button);
+    });
+    return control;
+  }
+
+  function updateFilterControl() {
+    svg.dataset.filter = activeFilter;
+    for (const { id, button } of filterOptions) {
+      const active = id === activeFilter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-checked", String(active));
+      button.setAttribute("tabindex", active ? 0 : -1);
+    }
+  }
+
+  // Clicking a filter, even the active one, re-runs the sweep that reveals the items.
+  function selectFilter(filterId) {
+    setFilter(filterId);
+    onFilterChange?.(activeFilter);
+  }
+
+  function setFilter(filterId) {
+    activeFilter = resolveFilter(data, filterId);
+    layoutPoints(activeFilter);
+    updateFilterControl();
+    layoutPointLabels();
+    startSweep();
   }
 
   const statusElements = content.querySelectorAll("[data-status]");
@@ -514,6 +658,7 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
   function layoutPointLabels() {
     const headingBounds = stageLabels.map((label) => label.getBoundingClientRect());
     for (const itemLabel of itemLabels) {
+      if (itemLabel.group.classList.contains("is-filtered-out")) continue;
       for (let maxLength = 19; maxLength >= 8; maxLength -= 1) {
         setPointLabel(itemLabel.element, itemLabel.text, itemLabel.angle, maxLength);
         const labelBounds = itemLabel.element.getBoundingClientRect();
@@ -521,5 +666,5 @@ export function createRadarSvg(data, showItemCard, hideItemCard) {
       }
     }
   }
-  return { svg, layoutPointLabels };
+  return { svg, layoutPointLabels, setFilter };
 }

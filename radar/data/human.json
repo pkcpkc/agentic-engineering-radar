@@ -15,7 +15,15 @@
       "stage": "planning",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite (modernc.org/sqlite)",
+      "detail": "Pure-Go, cgo-free SQLite. Backs the local tracker, the cross-tracker search index, the audit log, and the stats store.",
+      "stage": "planning",
+      "status": "adopt",
+      "url": "https://gitlab.com/cznic/sqlite"
     },
     {
       "id": "project-context",
@@ -24,7 +32,16 @@
       "stage": "design",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "gotreesitter",
+      "name": "gotreesitter",
+      "detail": "Pure-Go tree-sitter runtime. Parses source files to build the code-navigation index that agents query instead of reading whole files.",
+      "stage": "design",
+      "status": "adopt",
+      "url": "https://github.com/odvcencio/gotreesitter",
+      "github": { "stars": 600, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code-agents",
@@ -33,7 +50,7 @@
       "stage": "build",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "lifecycle-skills",
@@ -42,7 +59,7 @@
       "stage": "build",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "secure-agent-workspace",
@@ -51,7 +68,60 @@
       "stage": "build",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "devcontainers-cli",
+      "name": "Dev Containers CLI",
+      "detail": "Starts the isolated agent containers from devcontainer.json (devcontainer up).",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/devcontainers/cli",
+      "github": { "stars": 3056, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "treehouse",
+      "name": "treehouse devcontainer Feature",
+      "detail": "human's own devcontainer Feature. Installs the human client, forwards OAuth browser logins to the host, and optionally sets up the HTTPS proxy.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/gethuman-sh/treehouse",
+      "github": { "stars": 0, "license": null, "checked": "2026-12-09" }
+    },
+    {
+      "id": "moby-client",
+      "name": "Docker Engine API client (Moby)",
+      "detail": "Go client for the Docker Engine API. Creates, starts, and manages the agent containers.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/moby/moby",
+      "github": { "stars": 72390, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "go-fuse",
+      "name": "go-fuse",
+      "detail": "FUSE bindings for Go. Mounts the secret-redacting filesystem that agents see inside the container.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/hanwen/go-fuse",
+      "github": { "stars": 2406, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "memguard",
+      "name": "memguard",
+      "detail": "Keeps vault secrets in sealed, locked memory on the host daemon, so they are not left in plain process memory.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://github.com/awnumar/memguard",
+      "github": { "stars": 2772, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "1password-cli",
+      "name": "1Password CLI",
+      "detail": "The vault resolves 1pw:// references through the op CLI at daemon startup; credentials stay on the host and never enter the container.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://developer.1password.com/docs/cli/"
     },
     {
       "id": "review-and-fixes",
@@ -60,7 +130,7 @@
       "stage": "quality",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "policies-and-audit",
@@ -69,7 +139,34 @@
       "stage": "quality",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "bluemonday",
+      "name": "bluemonday",
+      "detail": "HTML sanitizer. Cleans tracker issue content before the daemon passes it to agents.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://github.com/microcosm-cc/bluemonday",
+      "github": { "stars": 3738, "license": "BSD-3-Clause", "checked": "2026-12-09" }
+    },
+    {
+      "id": "golangci-lint",
+      "name": "golangci-lint",
+      "detail": "Go linter aggregator used by make check and CI.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://github.com/golangci/golangci-lint",
+      "github": { "stars": 19585, "license": "GPL-3.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "detail": "Secret scanner; the repo ships a .gitleaks.toml config.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "github": { "stars": 31680, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "pipeline-board",
@@ -78,7 +175,7 @@
       "stage": "delivery",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "agent-activity",
@@ -87,7 +184,25 @@
       "stage": "delivery",
       "status": "adopt",
       "url": "https://github.com/gethuman-sh/human",
-      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "wails",
+      "name": "Wails",
+      "detail": "Go + web desktop framework (v2). Builds the desktop workflow board and tray app for macOS, Windows, and Linux.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://github.com/wailsapp/wails",
+      "github": { "stars": 37317, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "goreleaser",
+      "name": "GoReleaser",
+      "detail": "Builds and publishes the release binaries and the Homebrew cask.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://github.com/goreleaser/goreleaser",
+      "github": { "stars": 16198, "license": "MIT", "checked": "2026-12-09" }
     }
   ]
 }

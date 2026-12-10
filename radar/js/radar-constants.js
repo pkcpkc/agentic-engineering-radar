@@ -4,6 +4,13 @@ export const OUTER_LABEL_RADIUS = OUTER_RING_RADIUS + 15;
 export const LOWER_STAGE_LABEL_INSET = 4;
 export const FIRST_STAGE_START = -162;
 export const RADAR_CORE_RADIUS = 38;
+// Platform filter in the radar core: an "All" disk and one ring segment per filter.
+export const FILTER_ALL_RADIUS = 24;
+export const FILTER_RING_RADIUS = 62;
+export const FILTER_SEGMENT_GAP_DEGREES = 3;
+// Rings with more items than this alternate between two radial lanes.
+export const SINGLE_LANE_MAX_ITEMS = 3;
+export const LANE_POSITIONS = [0.3, 0.7];
 export const RADAR_SWEEP_DURATION_MS = 3200;
 export const SWEEP_ANCHOR_STAGE_ID = "architecture-workflows";
 export const LONG_LABEL_STAGE_CLEARANCE_DEGREES = 16;
@@ -19,13 +26,13 @@ export const SECTOR_GRADIENTS = [
 export const STAGE_MARKER_COLORS = {
   "token-efficiency": "#80ed63",
   "architecture-workflows": "#52d7b4",
-  "agent-memory": "#45c7d7",
-  "kmp-testing": "#56a8ed",
-  "kmp-agent-skills": "#aa95f5",
-  "android-testing": "#ef9e5e",
-  "ios-testing": "#f07892",
+  "agent-isolation": "#f07892",
+  "agent-context": "#aa95f5",
+  "static-checks": "#c9d4de",
+  "unit-testing": "#56a8ed",
+  "device-control": "#ef9e5e",
   "ui-e2e-testing": "#e8c85a",
-  "release-feedback": "#d98af0",
+  "release-monitoring": "#d98af0",
 };
 export const FALLBACK_MARKER_COLORS = [
   "#80ed63",

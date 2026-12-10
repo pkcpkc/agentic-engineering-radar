@@ -2,8 +2,8 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { formatRoadmap, listDataFiles, parseGitHubRepo } from "../scripts/github-meta.mjs";
-import { formatStars, renderRoadmap } from "../radar/js/radar-view.js";
+import { formatRadar, listDataFiles, parseGitHubRepo } from "../scripts/github-meta.mjs";
+import { formatStars, renderRadar } from "../radar/js/radar-view.js";
 
 describe("parseGitHubRepo", () => {
   it("extracts owner and repo from GitHub URLs", () => {
@@ -21,18 +21,18 @@ describe("parseGitHubRepo", () => {
   });
 });
 
-describe("formatRoadmap", () => {
+describe("formatRadar", () => {
   it("reproduces every shipped data file byte for byte", () => {
     const files = listDataFiles();
-    expect(files).toHaveLength(4);
+    expect(files).toHaveLength(3);
     for (const file of files) {
       const source = readFileSync(file, "utf8");
-      expect(formatRoadmap(JSON.parse(source))).toBe(source);
+      expect(formatRadar(JSON.parse(source))).toBe(source);
     }
   });
 
   it("writes GitHub metadata on one line below the url", () => {
-    const output = formatRoadmap({
+    const output = formatRadar({
       name: "test",
       stages: [{ id: "build", number: "01", name: "Build" }],
       items: [
@@ -70,7 +70,7 @@ describe("hover card", () => {
     });
     const diagram = document.createElement("div");
     document.body.append(diagram);
-    renderRoadmap(
+    renderRadar(
       {
         name: "test",
         stages: [{ id: "build", number: "01", name: "Build" }],

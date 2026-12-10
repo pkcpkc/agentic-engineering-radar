@@ -1,10 +1,11 @@
-# AI-native SDLC Radar
+# Agentic Engineering Radar
 
-A static, JSON-driven lifecycle diagram. Use the data-source dropdown to switch
-between the `demo` roadmap, `human` (a lifecycle map of the
+A static, JSON-driven radar of the tools, workflows, and checks that let coding
+agents build, test, and ship software. Use the data-source dropdown to switch
+between the `ios-android-kmp` tool and testing recommendations (the default),
+`human` (a lifecycle map of the
 [Human AI dev rig](https://github.com/gethuman-sh/human)), and the
-[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
-and the `ios-android-kmp` tool and testing recommendations.
+[Claude AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 
 ## Run locally
 
@@ -50,29 +51,34 @@ radar/              static site, deployed as-is to GitHub Pages
   css/styles.css
   js/               ES modules, entry point app.js
   audio/ping.mp3
-  data/             roadmap JSON files and roadmap.schema.json
+  data/             radar JSON files and radar.schema.json
 scripts/            development helpers, not deployed
 tests/              Vitest suite
 ```
 
-- `js/app.js` synchronizes the selected roadmap source with the URL and loads its data.
+- `js/app.js` synchronizes the selected radar source with the URL and loads its data.
 - `js/radar-view.js` validates data and assembles the chart and item popover.
 - `js/radar-svg.js` builds the SVG radar; `js/zoom-controls.js` handles pan and zoom.
 - `js/radar-sound.js` plays the sweep ping; `js/radar-constants.js` holds layout
   and color constants.
-- `js/roadmap.js` contains source configuration and roadmap validation; `js/dom.js`
+- `js/radar.js` contains source configuration and radar validation; `js/dom.js`
   provides shared HTML and SVG element helpers.
 
-## Roadmap data
+## Radar data
 
-- Each source has a JSON file in `radar/data/` and uses the same roadmap schema.
-  Edit `radar/data/ai-sdlc.json` to describe your own setup.
-- `radar/data/roadmap.schema.json` defines the JSON Schema; the tests validate every
+- Each source has a JSON file in `radar/data/` and uses the same radar schema.
+- `radar/data/radar.schema.json` defines the JSON Schema; the tests validate every
   shipped dataset against it, and the app validates loaded data before rendering.
-- Share or bookmark a source with `#demo`, `#human`, `#claude-playbook`, or
-  `#ios-android-kmp`; the dropdown and browser back/forward navigation stay in
+- Share or bookmark a source with `#ios-android-kmp`, `#human`, or
+  `#claude-playbook`; the dropdown and browser back/forward navigation stay in
   sync with the URL.
 - `stages` defines the lifecycle quadrants; each has a display name.
+- An optional `filters` list adds a platform filter to the radar core, for
+  example `KMP`, `Android`, and `iOS` on `#ios-android-kmp`. Tag an item with
+  `platforms` (filter ids) when it applies to specific platforms only. Items
+  without `platforms` are platform-neutral and show under every filter. The
+  selected filter is part of the URL, for example `#ios-android-kmp/ios`, and
+  is replaced in place, so filter changes do not add history entries.
 - Each `items` entry belongs to a stage and uses one radar status:
   `adopt`, `trial`, `assess`, or `hold`.
 - Add an optional `url` to an item to show a link to its software in the hover
@@ -93,7 +99,12 @@ The radar has one quadrant per lifecycle stage and four status rings ordered
 from the center outward: **Adopt**, **Trial**, **Assess**, and **Hold**. Their
 labels appear on the upper vertical segment divider, centered within their
 respective rings. Within each stage, items sharing a status are evenly spaced
-along that status ring. Hover anywhere within a ring band to highlight that
+along that status ring; when a ring holds more than three items, they alternate
+between two radial lanes. With filters, the core shows an **All** disk and one
+ring segment per filter. Click a segment, or use the arrow keys, to show only
+matching and platform-neutral items; the sweep then runs again to reveal them.
+Item numbers stay the same under every filter. Without filters, clicking the
+core runs the sweep. Hover anywhere within a ring band to highlight that
 status across all lifecycle stages and gray out the other rings. Focusing an
 item or hovering a status label highlights its ring as well. Item labels are
 centered on their markers' radial axes and wrap more tightly when they would

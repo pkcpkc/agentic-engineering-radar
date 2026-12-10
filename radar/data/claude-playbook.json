@@ -1,49 +1,98 @@
 {
   "name": "Claude AI-native SDLC playbook",
   "stages": [
-    { "id": "planning", "number": "01", "name": "Planning & requirements" },
-    { "id": "design", "number": "02", "name": "Design & architecture" },
-    { "id": "build", "number": "03", "name": "Programming & building" },
-    { "id": "quality", "number": "04", "name": "Tests & quality assurance" },
-    { "id": "delivery", "number": "05", "name": "Deployment & maintenance" }
+    { "id": "planning", "number": "01", "name": "Plan" },
+    { "id": "design", "number": "02", "name": "Design" },
+    { "id": "build", "number": "03", "name": "Build" },
+    { "id": "quality", "number": "04", "name": "Test" },
+    { "id": "delivery", "number": "05", "name": "Deploy" },
+    { "id": "maintain", "number": "06", "name": "Maintain" }
   ],
   "items": [
     {
       "id": "intent-artifact",
       "name": "Human-approved intent.md",
-      "detail": "Capture an originator's idea as a version-controlled intent.md; a product owner reviews it before it triggers design.",
+      "detail": "The originator brainstorms with Claude until the idea is concrete, then a skill-encoded template writes intent.md: problem, outcome, affected users and systems, constraints, open questions. It lives in an intent/ folder in the product repo (or a dedicated repo for multi-repo work); non-engineers use claude.ai or Cowork. Gate: the product owner accepts or closes it. Track time to committed intent and share accepted into design.",
       "stage": "planning",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
       "id": "skills-guided-spec",
-      "name": "Skills-guided design spec",
-      "detail": "Claude turns accepted intent into a requirements and design spec, constrained by organizational skills and reviewed by the product owner.",
+      "name": "Skills-guided spec.md",
+      "detail": "In one session, Claude turns the accepted intent.md into spec.md, constrained by organizational skills (brand, security, compliance, UX) and flagging concerns. Gate: the product owner reviews, escalates flagged concerns to policy owners, and decides high-risk items with a tech lead. Humans always make this call. Track intent-to-spec time and spec rework after planning starts.",
       "stage": "design",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
+      "id": "spec-automation",
+      "name": "Automated spec pull requests",
+      "detail": "Move spec drafting from a company-level slash command to a non-interactive job: accepting an intent triggers Claude to open a pull request with spec.md for review.",
+      "stage": "design",
+      "status": "trial",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "claude-design",
+      "name": "Claude Design for front-end",
+      "detail": "Front-end design work can go through Claude Design (beta) and then export to Claude Code for implementation.",
+      "stage": "design",
+      "status": "trial",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
       "id": "plan-mode",
-      "name": "Plan mode & CLAUDE.md",
-      "detail": "Claude Code proposes an implementation plan before editing; repository instructions capture conventions, commands, and architecture.",
+      "name": "Plan mode & plan.md",
+      "detail": "Start Claude Code sessions in plan mode with spec.md, iterate on files, order of work, risks, and proof, then commit the approved plan as plan.md. Hooks can keep code and plan in sync. Track first-pass merge rate, plan-to-merge time, rework cycles, and diff-vs-plan match.",
       "stage": "build",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
-      "id": "versioned-skills-hooks",
-      "name": "Versioned skills & hooks",
-      "detail": "Skills encode shared institutional knowledge; hooks enforce deterministic build-time guardrails and approval gates.",
+      "id": "claude-md-memory",
+      "name": "CLAUDE.md as institutional memory",
+      "detail": "Run /init, then cut it to what a new joiner needs on day one, under one page: Commands, Conventions, Architecture, and \"Things Claude gets wrong.\" If Claude makes the same mistake twice, add the correction. Track known-mistake recurrence and new hires' time to first merged PR.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "auto-mode",
+      "name": "Auto mode for routine work",
+      "detail": "Once CLAUDE.md, skills, hooks, and a runnable test suite exist, auto-accept becomes the default for narrow, low-blast-radius tasks. After long autonomous sessions, review shifts to the committed artifacts.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "policy-skills",
+      "name": "Skills for codified policy",
+      "detail": "A skill is a folder with SKILL.md (trigger frontmatter plus instructions) in .claude/skills/<name>/ or a plugin, e.g. secure-api-review for gateway JWT auth, schema validation, audit events, and PII in logs. Test that it triggers; the policy owner approves updates. Skills are advisory: mandatory rules need a hook or a PR re-check. Policy-citing PR findings should trend to zero.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "build-hooks",
+      "name": "Hooks as deterministic guardrails",
+      "detail": "Block edits to protected paths (generated classes, frozen packages), run formatters and linters after file edits, and keep credentials out of diffs. Keep build-time hooks fast and file-scoped; run full test suites at commit or PR time.",
       "stage": "build",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
       "id": "parallel-worktrees",
-      "name": "Parallel worktrees & agents",
-      "detail": "Run independent Claude Code sessions in separate worktrees and use scoped subagents for repeatable tasks.",
+      "name": "Parallel worktrees & subagents",
+      "detail": "Run 2–3 Claude Code sessions, each in its own git worktree (claude --worktree feature-auth), on tasks that share no files. Define repeatable helpers as subagents in .claude/agents/: a verifier that runs the app and reports without fixing, a code simplifier, a researcher. Track concurrent sessions while review quality and rework rate hold.",
+      "stage": "build",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "source-of-truth",
+      "name": "One source of truth per artifact",
+      "detail": "For legacy systems, name one authority per artifact: the repo (markdown wins), the legacy tool such as Jira or ServiceNow read via MCP, or linkage where each side stores the other's ID or commit SHA.",
       "stage": "build",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
@@ -51,33 +100,105 @@
     {
       "id": "verification-loop",
       "name": "Agent verification loop",
-      "detail": "Give each session runnable tests, builds, or visual checks so it can verify and correct its work before human review.",
+      "detail": "Wrap verification in one command (make test, npm test) that exits non-zero on failure, list it with expected output in CLAUDE.md, and set measurable goals. Define done in CLAUDE.md: run build, test, and lint and paste the output; fix the code, not the test. Gate: the code owner reviews intent and risk. Track first-pass CI success, review time, and change failure rate.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "test-first-bug-fix",
+      "name": "Failing test first for bug fixes",
+      "detail": "Write and commit a failing test, then have Claude fix the code. A hook blocks test edits during the fix, so the test stays the proof.",
+      "stage": "quality",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "visual-verification",
+      "name": "Browser & screenshot checks for UI",
+      "detail": "Give Claude a browser or screenshot tool, for example via MCP, so it can check UI work itself; it usually takes 2–3 rounds.",
       "stage": "quality",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
       "id": "continuous-evals",
-      "name": "Continuous agent evals",
-      "detail": "Run evaluations in CI when prompts, skills, hooks, or models change, and turn production incidents into regression cases.",
+      "name": "Continuous agent evals in CI",
+      "detail": "Build 20–50 real tasks from recent work, each with a prompt and acceptance checks (tests pass, lint clean, behavior unchanged, policy followed). Run them with claude -p --allowedTools --output-format json on a schedule and whenever CLAUDE.md, skills, or hooks change. Every production incident adds a permanent regression eval.",
       "stage": "quality",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
       "id": "agentic-pr-review",
-      "name": "Agentic PR review & gates",
-      "detail": "Apply consistent review passes and enforce governance as agents act, while reserving approval for human code owners and release gates.",
+      "name": "AI PR review with REVIEW.md",
+      "detail": "Run claude-code-action in your CI (model calls optionally via Bedrock, Vertex, or Foundry). REVIEW.md at the repo root sets three passes (bugs, security, compliance with spec.md and plan.md), Important vs. nit, a five-nit cap, and exclusions like src/gen/. @claude applies fixes. Findings never approve or block; a code owner still must. The tech lead tunes noise monthly.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "managed-code-review",
+      "name": "Managed Code Review",
+      "detail": "Anthropic-hosted alternative to running claude-code-action yourself; an admin enables it. Research preview.",
+      "stage": "delivery",
+      "status": "trial",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "release-gate-hooks",
+      "name": "PreToolUse hooks as release gates",
+      "detail": "Implement each required human approval (change management, release authorization, protected-path changes) as a PreToolUse hook. Example: production-gate.sh blocks production deploys unless RELEASE_APPROVAL is set, exiting 2 to block and tell Claude why. Team hooks live in .claude/settings.json in git. Track time waiting at gates and violations reaching production.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "managed-settings",
+      "name": "Managed settings lockdown",
+      "detail": "Put non-negotiable rules in managed settings engineers cannot disable: deny reads of .env* and secrets, ~/.ssh, and AWS credentials; block curl and wget; fail-closed sandbox; only managed hooks and MCP servers; an approved plugin marketplace; and requiredMinimumVersion for Claude Code.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "headless-ci",
+      "name": "Headless Claude in CI/CD",
+      "detail": "Use claude -p for judgment steps: triaging failed builds (e.g. read out/build.log and post a three-line summary to the PR), summarizing flaky tests, drafting changelogs. Writes go through PRs; the agent cannot push to main. Jobs run sandboxed with short-lived scoped tokens and no standing production credentials. Track failures triaged without paging and DORA metrics.",
+      "stage": "delivery",
+      "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "mcp-deploy-tools",
+      "name": "Environment-scoped MCP deploy tools",
+      "detail": "Replace credentialed shell scripts with MCP tools per environment (deploy, status, rollback). Autonomy follows the environment: open in dev, limited in staging, and production needs a release manager's approval enforced by a hook. Practice rollback in staging as one command the agent can run.",
       "stage": "delivery",
       "status": "adopt",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     },
     {
       "id": "production-feedback-loop",
-      "name": "Production feedback loop",
-      "detail": "Agents monitor live deployments; breached control bands feed diagnosis and a new intent back into the lifecycle.",
-      "stage": "delivery",
+      "name": "Control bands & closed loop",
+      "detail": "A trigger (band breach, ticket, channel message, schedule) invokes Claude with no person in the path; it diagnoses, acts only through gated routes, and writes intent.md back into Plan. Detection stays deterministic: a tested script with a rolling 30-day baseline and Western Electric rules. bands.yaml: 1σ log, 2σ read-only diagnosis, 3σ PR or rollback runbook.",
+      "stage": "maintain",
       "status": "adopt",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "claude-security-scans",
+      "name": "Claude Security scheduled scans",
+      "detail": "Weekly scans of connected repos with validated, confidence-scored findings. Record dismissal reasons, send single-PR fixes through review, and turn architectural issues into intent.md; export via CSV, Markdown, or webhooks. Needs Claude Enterprise, the Anthropic GitHub App, Claude Code on the Web, and Extra Usage with a spend limit. Public beta, billed on consumption.",
+      "stage": "maintain",
+      "status": "trial",
+      "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
+    },
+    {
+      "id": "claude-tag-oncall",
+      "name": "Claude Tag on-call",
+      "detail": "Claude Tag gives Claude its own Slack identity as first responder to incidents. The channel holds the hypotheses and actions as the audit trail; Claude confirms recovery via MCP metrics and writes the post-mortem to a version-controlled lessons-learned file. Small fixes go out as PRs, larger work as intent.md.",
+      "stage": "maintain",
+      "status": "trial",
       "url": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
     }
   ]

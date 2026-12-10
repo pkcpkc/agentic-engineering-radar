@@ -3,13 +3,18 @@
   "stages": [
     { "id": "token-efficiency", "number": "01", "name": "Token Efficiency & Context Optimization" },
     { "id": "architecture-workflows", "number": "02", "name": "Agents & Workflows" },
-    { "id": "agent-memory", "number": "03", "name": "Agent Memory & Context" },
-    { "id": "kmp-testing", "number": "04", "name": "Kotlin Multiplatform & Shared Testing" },
-    { "id": "kmp-agent-skills", "number": "05", "name": "KMP Agent Skills & Rules" },
-    { "id": "android-testing", "number": "06", "name": "Android Automation & Testing" },
-    { "id": "ios-testing", "number": "07", "name": "iOS Automation & Testing" },
-    { "id": "ui-e2e-testing", "number": "08", "name": "Generic UI & Agent E2E Testing" },
-    { "id": "release-feedback", "number": "09", "name": "Release & Production Feedback" }
+    { "id": "agent-isolation", "number": "03", "name": "Agent Isolation & Sandboxing" },
+    { "id": "agent-context", "number": "04", "name": "Agent Context & Skills" },
+    { "id": "static-checks", "number": "05", "name": "Static Analysis & Compile-Time Checks" },
+    { "id": "unit-testing", "number": "06", "name": "Unit & Screenshot Testing" },
+    { "id": "device-control", "number": "07", "name": "Device & Build Control" },
+    { "id": "ui-e2e-testing", "number": "08", "name": "UI & E2E Testing" },
+    { "id": "release-monitoring", "number": "09", "name": "Release & Production Monitoring" }
+  ],
+  "filters": [
+    { "id": "kmp", "name": "KMP" },
+    { "id": "android", "name": "Android" },
+    { "id": "ios", "name": "iOS" }
   ],
   "items": [
     {
@@ -19,7 +24,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/headroomlabs-ai/headroom",
-      "github": { "stars": 81716, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 81778, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "serena",
@@ -28,7 +33,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/oraios/serena",
-      "github": { "stars": 32054, "license": "Other", "checked": "2026-12-08" }
+      "github": { "stars": 32080, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "rtk",
@@ -37,7 +42,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/rtk-ai/rtk",
-      "github": { "stars": 89129, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 89245, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "caveman",
@@ -46,7 +51,7 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/JuliusBrussee/caveman",
-      "github": { "stars": 125539, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 125727, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "asd-ste100",
@@ -55,7 +60,7 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/AminBlg/SimpleEnglish",
-      "github": { "stars": 4829, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 4836, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "matt-pocock-skills",
@@ -64,7 +69,7 @@
       "stage": "architecture-workflows",
       "status": "adopt",
       "url": "https://github.com/mattpocock/skills",
-      "github": { "stars": 342507, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 343301, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "litellm",
@@ -72,7 +77,8 @@
       "detail": "Model routing and proxy layer for routing requests across model providers.",
       "stage": "architecture-workflows",
       "status": "trial",
-      "url": "https://www.litellm.ai/"
+      "url": "https://github.com/BerriAI/litellm",
+      "github": { "stars": 64811, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "pi",
@@ -80,7 +86,8 @@
       "detail": "Terminal-based coding agent to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "assess",
-      "url": "https://pi.dev/"
+      "url": "https://github.com/earendil-works/pi",
+      "github": { "stars": 126356, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "opencode",
@@ -88,7 +95,8 @@
       "detail": "Open-source AI coding agent to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "trial",
-      "url": "https://opencode.ai/"
+      "url": "https://github.com/anomalyco/opencode",
+      "github": { "stars": 231952, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "claude-code",
@@ -96,7 +104,8 @@
       "detail": "Agentic coding tool to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
       "status": "adopt",
-      "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+      "url": "https://github.com/anthropics/claude-code",
+      "github": { "stars": 158599, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "aidlc-workflows",
@@ -105,7 +114,16 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/awslabs/aidlc-workflows",
-      "github": { "stars": 6454, "license": "MIT-0", "checked": "2026-12-08" }
+      "github": { "stars": 6477, "license": "MIT-0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "claude-code-security-review",
+      "name": "Claude Code Security Review",
+      "detail": "GitHub Action that runs a Claude security review on each pull request. It finds logic and auth bugs that pattern scanners miss, but results change from run to run. Use it on top of Dependabot and CodeQL, not instead of them.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/anthropics/claude-code-security-review",
+      "github": { "stars": 7313, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "herdr",
@@ -114,7 +132,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/herdrdev/herdr",
-      "github": { "stars": 54782, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 54929, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "orca",
@@ -123,7 +141,7 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/stablyai/orca",
-      "github": { "stars": 165365, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 168174, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "superpowers",
@@ -132,25 +150,25 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/obra/superpowers",
-      "github": { "stars": 334754, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 335228, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "anthropic-skills",
       "name": "Anthropic Skills",
       "detail": "Official reference skills from Anthropic, including skill-creator for writing our own KMP skills and mcp-builder. No repository-wide license: each skill has its own, and the document skills (docx, pdf, pptx, xlsx) are source-available, not open source.",
-      "stage": "architecture-workflows",
+      "stage": "agent-context",
       "status": "adopt",
       "url": "https://github.com/anthropics/skills",
-      "github": { "stars": 205748, "license": null, "checked": "2026-12-08" }
+      "github": { "stars": 206142, "license": null, "checked": "2026-12-09" }
     },
     {
       "id": "agent-skills-standard",
       "name": "Agent Skills standard",
       "detail": "Open specification of the SKILL.md format that Claude Code, OpenCode, and other agents load. Base for every skill on this radar; write our own skills to it.",
-      "stage": "architecture-workflows",
+      "stage": "agent-context",
       "status": "adopt",
       "url": "https://github.com/agentskills/agentskills",
-      "github": { "stars": 27989, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 28019, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "spec-kit",
@@ -159,247 +177,467 @@
       "stage": "architecture-workflows",
       "status": "assess",
       "url": "https://github.com/github/spec-kit",
-      "github": { "stars": 154484, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 154693, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "trail-of-bits-skills",
       "name": "Trail of Bits Skills",
       "detail": "Security research and audit skills, such as differential-review, insecure-defaults, supply-chain-risk-auditor, and firebase-apk-scanner. Licensed CC-BY-SA-4.0, so changed skills that we share must keep that license.",
-      "stage": "architecture-workflows",
+      "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/trailofbits/skills",
-      "github": { "stars": 8710, "license": "CC-BY-SA-4.0", "checked": "2026-12-08" }
+      "github": { "stars": 8727, "license": "CC-BY-SA-4.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "snyk-agent-scan",
+      "name": "Snyk Agent Scan",
+      "detail": "Scans installed MCP servers and agent skills for tool poisoning, prompt injection, and changed tool descriptions. Run it before adding a third-party skill or MCP server. Formerly Invariant mcp-scan.",
+      "stage": "agent-context",
+      "status": "assess",
+      "url": "https://github.com/snyk/agent-scan",
+      "github": { "stars": 3330, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "claude-code-sandbox",
+      "name": "Claude Code /sandbox (Seatbelt)",
+      "detail": "Default isolation for attended work on the Mac. Claude Code's /sandbox (or srt claude) uses macOS Seatbelt, so xcodebuild, simctl, Gradle, Konan, SwiftPM, and the Android emulator keep running at full speed. Same kernel and user, so it is a policy, not a boundary. Harden it in shared managed settings: failIfUnavailable, allowUnsandboxedCommands false, denyRead for provisioning profiles, keychains, ~/.gradle/gradle.properties, keystores, and App Store Connect keys, writes only to DerivedData, CoreSimulator, ~/.gradle, ~/.konan, and package caches, and a network allowlist of the exact Maven repos, SwiftPM hosts, and model API. Reset simulators with xcrun simctl erase between agent tasks.",
+      "stage": "agent-isolation",
+      "status": "adopt",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "github": { "stars": 7462, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "macos-ci-runner",
+      "name": "macOS CI runners for agents",
+      "detail": "Run unattended or bypass-permissions agents on full KMP and iOS tasks inside a hosted macOS CI job (GitHub Actions, Bitrise, Cirrus, Codemagic). Each job is a disposable macOS VM with its own kernel, runner-level egress control, and an audit log. No release signing or store API keys in the agent job; release steps stay behind human approval. Split tasks by target: run commonMain and JVM tests in a Linux sandbox on every step, and the expensive iOS checks (iosSimulatorArm64Test, linkDebugFrameworkIos*) less often, on the host or in CI.",
+      "stage": "agent-isolation",
+      "status": "adopt",
+      "platforms": ["ios","kmp"],
+      "url": "https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners"
+    },
+    {
+      "id": "tart",
+      "name": "Tart",
+      "detail": "macOS VM per agent on Apple Silicon (Virtualization.framework), for local unattended KMP and iOS runs and for building untrusted code. Own kernel and a disposable clone per task, with Xcode and the simulator. Heavy: tens of GB per image and 8-16 GB RAM per VM, and Apple's license allows at most two macOS VMs per Mac. No egress filter built in. LICENSE file is still FSL-1.1-ALv2, not Apache-2.0.",
+      "stage": "agent-isolation",
+      "status": "trial",
+      "platforms": ["ios","kmp"],
+      "url": "https://github.com/openai/tart",
+      "github": { "stars": 8225, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "xcode-host-bridge",
+      "name": "Linux sandbox with Xcode bridge",
+      "detail": "Agent runs in a Linux VM sandbox and reaches Xcode, the simulator, and the emulator on the host only through a narrow MCP or HTTP bridge (xcrun mcpbridge, MobileBuildMCP, wrapped simctl and adb). Fast native builds without macOS VMs or the two-VM limit. Builds still run agent-edited project code on the host, so run the bridge side under Seatbelt too and keep its action list fixed. No ready-made product yet.",
+      "stage": "agent-isolation",
+      "status": "assess",
+      "platforms": ["ios","kmp"]
     },
     {
       "id": "context-hub",
       "name": "Context Hub",
       "detail": "Curated, versioned API docs that agents fetch with the chub CLI to avoid hallucinated APIs. Overlaps with Context7.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/andrewyng/context-hub",
-      "github": { "stars": 13997, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 14001, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "context7",
       "name": "Context7",
       "detail": "MCP server that feeds agents up-to-date, version-specific library docs and code examples, to avoid outdated or hallucinated APIs.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "trial",
       "url": "https://github.com/upstash/context7",
-      "github": { "stars": 66091, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 66158, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "openviking",
       "name": "OpenViking",
       "detail": "Agent memory and context database with tiered, on-demand loading. Its own LoCoMo benchmark reports higher accuracy and fewer tokens; no third party has re-run it. In our sessions, auto-recall injected about 10 mostly unrelated memories (about 1,500 tokens) per prompt; raise the minimum score and lower the limit. AGPL-3.0. Local models: Ollama for extraction and embeddings cuts write cost, not the Claude tokens of injected memories.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/volcengine/OpenViking",
-      "github": { "stars": 43372, "license": "AGPL-3.0", "checked": "2026-12-08" }
+      "github": { "stars": 43416, "license": "AGPL-3.0", "checked": "2026-12-09" }
     },
     {
       "id": "claude-mem",
       "name": "claude-mem",
       "detail": "Claude Code plugin (also OpenCode, Codex, Gemini) that records sessions, compresses them with a model, and injects relevant context into later sessions. Memory stays local in ~/.claude-mem. Compression uses model tokens; the installer pushes a paid observer, and anonymous analytics are on by default (npx claude-mem telemetry disable). Direct alternative to OpenViking. Local models: openai-compatible provider with a custom base URL (no account needed); set CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER=off to stop silent fallback to the Anthropic plan.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/thedotmack/claude-mem",
-      "github": { "stars": 122201, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 122300, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "mem0",
       "name": "Mem0",
       "detail": "Memory layer for agents and apps that extracts facts from conversations and retrieves them per query. Better fit for in-app features than for coding agents. Its LoCoMo token and accuracy claims are vendor-reported and disputed. Local models: Ollama or LM Studio for the LLM and embeddings.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "assess",
       "url": "https://github.com/mem0ai/mem0",
-      "github": { "stars": 70214, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 70259, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "memory-md",
       "name": "MEMORY.md",
       "detail": "Claude Code built-in file memory: one fact per file and a short MEMORY.md index; the agent reads details only when needed. Keep it small and hand-curated, with only facts the repo does not show. The ETH Zurich AGENTS.md study found that generated context files add cost without better results.",
-      "stage": "agent-memory",
+      "stage": "agent-context",
       "status": "trial"
+    },
+    {
+      "id": "kmp-agent-skills",
+      "name": "KMP Agent Skills",
+      "detail": "Comprehensive KMP-tailored agent skill set to trial.",
+      "stage": "agent-context",
+      "status": "trial",
+      "platforms": ["kmp"],
+      "url": "https://github.com/ronjunevaldoz/kmp-agent-skills",
+      "github": { "stars": 7, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "jetbrains-skills",
+      "name": "JetBrains Skills",
+      "detail": "Official JetBrains skills repository for IDE and Kotlin tooling.",
+      "stage": "agent-context",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://github.com/JetBrains/skills",
+      "github": { "stars": 409, "license": null, "checked": "2026-12-09" }
+    },
+    {
+      "id": "kmp-skills-by-filip",
+      "name": "KMP Skills by Filip",
+      "detail": "Production rules for KMP architecture and anti-pattern prevention.",
+      "stage": "agent-context",
+      "status": "trial",
+      "platforms": ["kmp"],
+      "url": "https://github.com/filippkowalski/kmp-skills-by-filip",
+      "github": { "stars": 1, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "iammohdzaki-kmp-skills",
+      "name": "KMP Skills",
+      "detail": "Emerging community rules for multiplatform workflow patterns to assess.",
+      "stage": "agent-context",
+      "status": "assess",
+      "platforms": ["kmp"],
+      "url": "https://github.com/iammohdzaki/kmp-skills",
+      "github": { "stars": 5, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "android-skills",
+      "name": "Android Skills",
+      "detail": "Official Google Android agent skills, installed via Android CLI. The testing-setup skill builds a test strategy and screenshot tests.",
+      "stage": "agent-context",
+      "status": "adopt",
+      "platforms": ["android"],
+      "url": "https://github.com/android/skills",
+      "github": { "stars": 10942, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "kotlin-strict-compiler",
+      "name": "Kotlin compiler flags",
+      "detail": "Free compile-time gate: allWarningsAsErrors, explicitApi() on shared modules, progressiveMode, and @RequiresOptIn markers on risky APIs. Agents must fix every warning instead of leaving it.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://kotlinlang.org/docs/gradle-compiler-options.html"
+    },
+    {
+      "id": "detekt",
+      "name": "Detekt",
+      "detail": "Kotlin static analysis. Run the type-resolution tasks (detektMain), not plain detekt, commit a baseline so agents fix only new findings, and add the Compose Rules plugin (mrmans0n/compose-rules) for @Composable mistakes. Maintainers recommend 2.0 for K2, but it is still alpha; 1.23.8 is the last stable release.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://github.com/detekt/detekt",
+      "github": { "stars": 7136, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "spotless",
+      "name": "Spotless",
+      "detail": "Gradle formatting gate that runs ktlint or ktfmt. Run it on changed files from a PostToolUse hook, so agents never spend turns on formatting.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://github.com/diffplug/spotless",
+      "github": { "stars": 5749, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "android-lint",
+      "name": "Android Lint",
+      "detail": "Make it a hard gate: warningsAsErrors, abortOnError, and checkDependencies, with a committed baseline file.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["android"],
+      "url": "https://developer.android.com/studio/write/lint"
+    },
+    {
+      "id": "skie",
+      "name": "SKIE",
+      "detail": "Kotlin-to-Swift interop compiler plugin: sealed classes become exhaustive Swift enums, Flows become AsyncSequence. Swift code then fails to compile when shared code changes. Each release supports specific Kotlin versions, so check it before a Kotlin upgrade.",
+      "stage": "static-checks",
+      "status": "trial",
+      "platforms": ["kmp","ios"],
+      "url": "https://github.com/touchlab/SKIE",
+      "github": { "stars": 1354, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "kotlin-abi-validation",
+      "name": "Kotlin ABI validation",
+      "detail": "Built into the Kotlin Gradle plugin (replaces binary-compatibility-validator). checkKotlinAbi runs with check and fails on accidental public API changes in shared modules. Still needs @OptIn(ExperimentalAbiValidation).",
+      "stage": "static-checks",
+      "status": "trial",
+      "platforms": ["kmp"],
+      "url": "https://kotlinlang.org/docs/gradle-binary-compatibility-validation.html"
+    },
+    {
+      "id": "koin-compiler-plugin",
+      "name": "Koin Compiler Plugin",
+      "detail": "Native Kotlin compiler plugin for Koin with compile-time safety: a missing dependency fails the build instead of crashing at runtime. Full KMP support, no KSP. Needs Koin 4.2+ and K2; check the verified Kotlin versions.",
+      "stage": "static-checks",
+      "status": "trial",
+      "platforms": ["kmp"],
+      "url": "https://github.com/InsertKoinIO/koin-compiler-plugin",
+      "github": { "stars": 88, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "konsist",
+      "name": "Konsist",
+      "detail": "Architecture rules as fast JVM unit tests, for example \"domain does not import Android\" or \"ViewModels end with ViewModel\". Catches layering rules that agents break. Still 1.0.0-beta.",
+      "stage": "static-checks",
+      "status": "trial",
+      "platforms": ["kmp","android"],
+      "url": "https://github.com/LemonAppDev/konsist",
+      "github": { "stars": 1775, "license": "Apache-2.0", "checked": "2026-12-09" }
+    },
+    {
+      "id": "swift-strict-concurrency",
+      "name": "Swift 6 language mode",
+      "detail": "Swift 6 language mode with complete concurrency checking turns data races into compile errors. Add warnings as errors (SWIFT_TREAT_WARNINGS_AS_ERRORS, or treatAllWarnings(as: .error) in SwiftPM since Swift 6.2) and upcoming features such as ExistentialAny.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["ios"],
+      "url": "https://www.swift.org/migration/documentation/migrationguide/"
+    },
+    {
+      "id": "swiftlint",
+      "name": "SwiftLint",
+      "detail": "Swift linter. Also run swiftlint analyze: its opt-in analyzer rules use compiler logs and find unused imports and declarations. Pair it with swift-format (ships with the toolchain) for formatting.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["ios"],
+      "url": "https://github.com/realm/SwiftLint",
+      "github": { "stars": 19815, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "periphery",
+      "name": "Periphery Pro",
+      "detail": "Finds unused Swift code, which agents often leave behind. Commercial successor of the archived open-source Periphery. Decide if dead-code checks are worth a license; swiftlint analyze covers unused imports and declarations for free.",
+      "stage": "static-checks",
+      "status": "assess",
+      "platforms": ["ios"],
+      "url": "https://periphery.pro/"
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "detail": "Secret scanner for commits. Run it as a pre-commit hook and in CI, so agents cannot commit API keys or tokens.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "github": { "stars": 31679, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "dependabot-gradle-submission",
+      "name": "Dependabot + Gradle dependency submission",
+      "detail": "Free CVE alerts on GitHub. Dependabot cannot resolve KMP Gradle builds by itself, so run the gradle/actions dependency-submission action to upload the resolved graph. SwiftPM Package.resolved is read directly. Agents must not merge a pull request with open critical alerts.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "url": "https://github.com/gradle/actions",
+      "github": { "stars": 358, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "gradle-dependency-verification",
+      "name": "Gradle dependency verification",
+      "detail": "Supply-chain gate: verification-metadata.xml pins checksums and signatures for every dependency, and gradle/actions/wrapper-validation checks the Gradle wrapper. When an agent adds a dependency, the build fails until the metadata is updated, so every new dependency shows up in review.",
+      "stage": "static-checks",
+      "status": "adopt",
+      "platforms": ["kmp","android"],
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html"
+    },
+    {
+      "id": "snyk-cli",
+      "name": "Snyk CLI",
+      "detail": "Commercial dependency and code scanner with Gradle, SwiftPM, and CocoaPods support. The CLI includes an MCP server (snyk mcp), so agents can scan and fix their own changes. Overlaps with Dependabot; worth it only if the company already has a license.",
+      "stage": "static-checks",
+      "status": "assess",
+      "url": "https://github.com/snyk/cli",
+      "github": { "stars": 5727, "license": "Other", "checked": "2026-12-09" }
+    },
+    {
+      "id": "codeql",
+      "name": "CodeQL",
+      "detail": "GitHub code scanning with Kotlin and Swift support. It needs a full build, which is slow on macOS runners, so run it nightly or on main, not as an agent's fast self-check.",
+      "stage": "static-checks",
+      "status": "assess",
+      "url": "https://github.com/github/codeql",
+      "github": { "stars": 10479, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "kmp-unit-test-baseline",
       "name": "KMP unit test baseline",
       "detail": "Default shared-code test stack: kotlin.test for assertions, kotlinx-coroutines-test for virtual time, and Turbine for Flow testing.",
-      "stage": "kmp-testing",
+      "stage": "unit-testing",
       "status": "adopt",
+      "platforms": ["kmp"],
       "url": "https://kotlinlang.org/api/latest/kotlin.test/"
     },
     {
       "id": "ktor-mock-engine",
       "name": "Ktor MockEngine",
       "detail": "Standard HTTP network layer isolation for KMP apps.",
-      "stage": "kmp-testing",
+      "stage": "unit-testing",
       "status": "adopt",
-      "url": "https://ktor.io/docs/client-testing.html"
+      "platforms": ["kmp"],
+      "url": "https://github.com/ktorio/ktor",
+      "github": { "stars": 14600, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "koin-test",
       "name": "Koin Test",
       "detail": "Dependency injection verification toolset.",
-      "stage": "kmp-testing",
+      "stage": "unit-testing",
       "status": "adopt",
-      "url": "https://insert-koin.io/docs/reference/koin-test/testing/"
+      "platforms": ["kmp"],
+      "url": "https://github.com/InsertKoinIO/koin",
+      "github": { "stars": 10028, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "sqldelight-in-memory-test-driver",
       "name": "SQLDelight In-Memory Test Driver",
       "detail": "Fast local database testing without platform emulator overhead.",
-      "stage": "kmp-testing",
+      "stage": "unit-testing",
       "status": "adopt",
-      "url": "https://sqldelight.github.io/sqldelight/latest/multiplatform_sqlite/"
-    },
-    {
-      "id": "kmp-agent-skills",
-      "name": "KMP Agent Skills",
-      "detail": "Comprehensive KMP-tailored agent skill set to trial.",
-      "stage": "kmp-agent-skills",
-      "status": "trial",
-      "url": "https://github.com/ronjunevaldoz/kmp-agent-skills",
-      "github": { "stars": 7, "license": "Other", "checked": "2026-12-08" }
-    },
-    {
-      "id": "jetbrains-skills",
-      "name": "JetBrains Skills",
-      "detail": "Official JetBrains skills repository for IDE and Kotlin tooling.",
-      "stage": "kmp-agent-skills",
-      "status": "adopt",
-      "url": "https://github.com/JetBrains/skills",
-      "github": { "stars": 408, "license": null, "checked": "2026-12-08" }
-    },
-    {
-      "id": "kmp-skills-by-filip",
-      "name": "KMP Skills by Filip",
-      "detail": "Production rules for KMP architecture and anti-pattern prevention.",
-      "stage": "kmp-agent-skills",
-      "status": "trial",
-      "url": "https://github.com/filippkowalski/kmp-skills-by-filip",
-      "github": { "stars": 1, "license": "Other", "checked": "2026-12-08" }
-    },
-    {
-      "id": "iammohdzaki-kmp-skills",
-      "name": "KMP Skills",
-      "detail": "Emerging community rules for multiplatform workflow patterns to assess.",
-      "stage": "kmp-agent-skills",
-      "status": "assess",
-      "url": "https://github.com/iammohdzaki/kmp-skills",
-      "github": { "stars": 5, "license": "MIT", "checked": "2026-12-08" }
+      "platforms": ["kmp"],
+      "url": "https://github.com/sqldelight/sqldelight",
+      "github": { "stars": 6908, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "robolectric",
       "name": "Robolectric",
       "detail": "Headless, fast Android UI tests on the JVM, for Compose and native Views (Espresso). WebView does not render, so use Maestro for UI tests that involve WebViews.",
-      "stage": "android-testing",
+      "stage": "unit-testing",
       "status": "adopt",
-      "url": "https://developer.android.com/training/testing/local-tests/robolectric"
+      "platforms": ["android"],
+      "url": "https://github.com/robolectric/robolectric",
+      "github": { "stars": 6122, "license": "Other", "checked": "2026-12-09" }
     },
     {
       "id": "roborazzi",
       "name": "Roborazzi",
       "detail": "Fast, headless Robolectric screenshot testing for Jetpack Compose, giving agents a visual check they can run without a device or emulator.",
-      "stage": "android-testing",
+      "stage": "unit-testing",
       "status": "adopt",
+      "platforms": ["android"],
       "url": "https://github.com/takahirom/roborazzi",
-      "github": { "stars": 1099, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 1100, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
-      "id": "android-skills",
-      "name": "Android Skills",
-      "detail": "Official Google Android agent skills, installed via Android CLI. The testing-setup skill builds a test strategy and screenshot tests.",
-      "stage": "android-testing",
+      "id": "compose-screenshot-testing",
+      "name": "Compose Screenshot Testing",
+      "detail": "Google's preview-based screenshot testing via AGP test suites; alternative to Roborazzi. Experimental and requires AGP 9.5 alpha.",
+      "stage": "unit-testing",
+      "status": "assess",
+      "platforms": ["android"],
+      "url": "https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites"
+    },
+    {
+      "id": "swift-snapshot-testing",
+      "name": "Swift Snapshot Testing",
+      "detail": "Snapshot testing framework for SwiftUI and native UIKit screens.",
+      "stage": "unit-testing",
       "status": "adopt",
-      "url": "https://github.com/android/skills",
-      "github": { "stars": 10927, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "platforms": ["ios"],
+      "url": "https://github.com/pointfreeco/swift-snapshot-testing",
+      "github": { "stars": 4404, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "android-cli",
       "name": "Android CLI",
       "detail": "Official Google agent-first CLI: build, install, and run apps, manage emulators, inspect and drive device screens, render Compose previews without a device, and test with Journeys. Counterpart to Xcode External Agent Access; Journeys overlaps with Maestro. Usage metrics are on by default; pass --no-metrics.",
-      "stage": "android-testing",
+      "stage": "device-control",
       "status": "adopt",
+      "platforms": ["android"],
       "url": "https://developer.android.com/tools/agents/android-cli"
     },
     {
       "id": "android-adb-skill",
       "name": "Android ADB Skill",
       "detail": "Lightweight ADB automation skill designed for agents. Early stage, and its CI uses fake adb binaries; much of it overlaps with Android CLI.",
-      "stage": "android-testing",
+      "stage": "device-control",
       "status": "trial",
+      "platforms": ["android"],
       "url": "https://github.com/amit-nayar/android-adb-skill",
-      "github": { "stars": 37, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 37, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "android-adb",
       "name": "Android Debug Bridge",
       "detail": "Fundamental command-line interface for Android device control.",
-      "stage": "android-testing",
+      "stage": "device-control",
       "status": "adopt",
+      "platforms": ["android"],
       "url": "https://developer.android.com/tools/adb"
-    },
-    {
-      "id": "compose-screenshot-testing",
-      "name": "Compose Screenshot Testing",
-      "detail": "Google's preview-based screenshot testing via AGP test suites; alternative to Roborazzi. Experimental and requires AGP 9.5 alpha.",
-      "stage": "android-testing",
-      "status": "assess",
-      "url": "https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites"
     },
     {
       "id": "xcode-agent-access",
       "name": "Xcode External Agent Access",
       "detail": "Official Xcode MCP server (Xcode 26.3+) via xcrun mcpbridge, with about 20 tools for files, builds, tests, diagnostics, and previews. Needs a running Xcode with the project open; strict MCP clients may need a wrapper.",
-      "stage": "ios-testing",
+      "stage": "device-control",
       "status": "adopt",
+      "platforms": ["ios"],
       "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode"
-    },
-    {
-      "id": "swift-snapshot-testing",
-      "name": "Swift Snapshot Testing",
-      "detail": "Snapshot testing framework for SwiftUI and native UIKit screens.",
-      "stage": "ios-testing",
-      "status": "adopt",
-      "url": "https://github.com/pointfreeco/swift-snapshot-testing",
-      "github": { "stars": 4404, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "ios-simulator-skill",
       "name": "iOS Simulator Skill",
       "detail": "Agent skill for builds and simulator automation: wraps xcodebuild and simctl, and drives taps, swipes, and typing through idb with accessibility-based navigation. Needs Xcode 26+, macOS 15+, Python 3.12+, and Apple silicon.",
-      "stage": "ios-testing",
+      "stage": "device-control",
       "status": "adopt",
+      "platforms": ["ios"],
       "url": "https://github.com/conorluddy/ios-simulator-skill",
-      "github": { "stars": 1354, "license": "MIT", "checked": "2026-12-08" }
-    },
-    {
-      "id": "xcuitest",
-      "name": "XCUITest / XCUIAutomation",
-      "detail": "Native UI test framework to assess, considering its maintenance overhead for LLM agents compared with CLI tools.",
-      "stage": "ios-testing",
-      "status": "assess",
-      "url": "https://developer.apple.com/documentation/xcuiautomation"
+      "github": { "stars": 1356, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "idb",
       "name": "idb",
       "detail": "Meta's iOS device and simulator automation CLI (now meta/idb). Prefer simctl and xcrun mcpbridge for direct control. Use it as the input layer of the iOS Simulator Skill, not as a standalone tool.",
-      "stage": "ios-testing",
+      "stage": "device-control",
       "status": "trial",
+      "platforms": ["ios"],
       "url": "https://github.com/meta/idb",
-      "github": { "stars": 5446, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 5450, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "xcodebuildmcp",
       "name": "XcodeBuildMCP",
       "detail": "Sentry's MCP server and CLI (renamed MobileBuildMCP) for iOS and macOS builds, tests, simulators, devices, and log capture. Overlaps with Xcode External Agent Access and the iOS Simulator Skill.",
-      "stage": "ios-testing",
+      "stage": "device-control",
       "status": "assess",
+      "platforms": ["ios"],
       "url": "https://github.com/getsentry/MobileBuildMCP",
-      "github": { "stars": 6631, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 6638, "license": "MIT", "checked": "2026-12-09" }
+    },
+    {
+      "id": "xcuitest",
+      "name": "XCUITest / XCUIAutomation",
+      "detail": "Native UI test framework to assess, considering its maintenance overhead for LLM agents compared with CLI tools.",
+      "stage": "ui-e2e-testing",
+      "status": "assess",
+      "platforms": ["ios"],
+      "url": "https://developer.apple.com/documentation/xcuiautomation"
     },
     {
       "id": "maestro",
@@ -407,7 +645,9 @@
       "detail": "Cross-platform, deterministic end-to-end UI automation for Android, iOS, and web, with YAML flows that agents can write for CI. The CLI includes an MCP server (maestro mcp). No physical iOS devices yet; overlaps with Android CLI Journeys.",
       "stage": "ui-e2e-testing",
       "status": "adopt",
-      "url": "https://maestro.dev/"
+      "platforms": ["android","ios"],
+      "url": "https://github.com/mobile-dev-inc/Maestro",
+      "github": { "stars": 16669, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "midscene",
@@ -415,7 +655,9 @@
       "detail": "Black-box visual AI driver for intent-based UI checks on Android (adb) and iOS (WebDriverAgent), with any vision model. YAML tests use aiAct, aiAssert, and aiWaitFor. Every step is a model call and can vary between runs, so use it for intent checks, not regression gates. Local models: any OpenAI-compatible self-hosted vision model, such as Qwen-VL or UI-TARS.",
       "stage": "ui-e2e-testing",
       "status": "trial",
-      "url": "https://www.midscenejs.com/"
+      "platforms": ["android","ios"],
+      "url": "https://github.com/web-infra-dev/midscene",
+      "github": { "stars": 15910, "license": "MIT", "checked": "2026-12-09" }
     },
     {
       "id": "mobile-mcp",
@@ -423,8 +665,9 @@
       "detail": "MCP server that drives Android and iOS apps from the native accessibility tree, on simulators, emulators, and real devices. Overlaps with maestro mcp, Android CLI, and the iOS Simulator Skill; maintained by a vendor that sells cloud devices.",
       "stage": "ui-e2e-testing",
       "status": "assess",
+      "platforms": ["android","ios"],
       "url": "https://github.com/mobile-next/mobile-mcp",
-      "github": { "stars": 11191, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 11227, "license": "Apache-2.0", "checked": "2026-12-09" }
     },
     {
       "id": "firebase-app-testing-agent",
@@ -432,30 +675,34 @@
       "detail": "Gemini agent in Firebase App Distribution that runs natural-language test goals from YAML or the console. Preview, Android only, no FLAG_SECURE screens, and actions can vary between runs. Free quota of 200 tests per month per project.",
       "stage": "ui-e2e-testing",
       "status": "assess",
+      "platforms": ["android"],
       "url": "https://firebase.google.com/docs/app-distribution/android/app-testing-agent"
     },
     {
       "id": "firebase-remote-config",
       "name": "Firebase Remote Config",
       "detail": "Server-side parameters and feature flags for Android and iOS apps, with conditions, staged rollouts, and A/B tests. The Firebase MCP server (npx -y firebase-tools@latest mcp --only remoteconfig) lets agents read the active template and publish or roll back versions. Publishing changes live apps, so keep a human approval step.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
+      "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/remote-config"
     },
     {
       "id": "firebase-crashlytics",
       "name": "Firebase Crashlytics",
       "detail": "Real-time crash and non-fatal reporting for Android and iOS, grouped into issues with stack traces and affected versions. The Firebase MCP server (--only crashlytics) lets agents list issues and events, pull aggregated reports, add notes, and open or close issues, so a crash can go straight into a fix workflow.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
+      "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/crashlytics"
     },
     {
       "id": "google-analytics-firebase",
       "name": "Google Analytics for Firebase",
       "detail": "Event and user-property analytics for Android and iOS, and the audience source for Remote Config conditions and A/B tests. The Firebase MCP server has no Analytics tools; agents query GA4 data through the separate, read-only Google Analytics MCP server (pipx run analytics-mcp) with run_report and run_realtime_report. Collection on our apps needs user consent.",
-      "stage": "release-feedback",
+      "stage": "release-monitoring",
       "status": "adopt",
+      "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/analytics"
     }
   ]
