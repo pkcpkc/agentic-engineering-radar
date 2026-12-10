@@ -2,9 +2,9 @@
 // Validates roadmap data files and refreshes GitHub stars and license per item.
 //
 // Usage:
-//   node scripts/github-meta.mjs                 validate and refresh all data/*.json
+//   node scripts/github-meta.mjs                 validate and refresh all radar/data/*.json
 //   node scripts/github-meta.mjs --check         validate only, no network, no writes
-//   node scripts/github-meta.mjs data/human.json validate and refresh one file
+//   node scripts/github-meta.mjs radar/data/human.json  validate and refresh one file
 //
 // Set GITHUB_TOKEN to raise the API rate limit; otherwise `gh auth token` is
 // tried, and requests fall back to unauthenticated (60 per hour).
@@ -13,9 +13,16 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateRoadmap } from "../roadmap.js";
+import { validateRoadmap } from "../radar/js/roadmap.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+export const DATA_DIR = join(ROOT, "radar", "data");
+
+export function listDataFiles(dir = DATA_DIR) {
+  return readdirSync(dir)
+    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json"))
+    .map((file) => join(dir, file));
+}
 
 export function parseGitHubRepo(url) {
   let parsed;
@@ -123,10 +130,7 @@ async function refreshFile(path, { check, token, today }) {
 async function main(args) {
   const check = args.includes("--check");
   const files = args.filter((arg) => !arg.startsWith("--")).map((file) => join(process.cwd(), file));
-  const dataDir = join(ROOT, "data");
-  const targets = files.length
-    ? files
-    : readdirSync(dataDir).filter((file) => file.endsWith(".json")).map((file) => join(dataDir, file));
+  const targets = files.length ? files : listDataFiles();
   const token = check ? null : resolveToken();
   const today = new Date().toISOString().slice(0, 10);
 

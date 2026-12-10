@@ -25,6 +25,7 @@ export const STAGE_MARKER_COLORS = {
   "android-testing": "#ef9e5e",
   "ios-testing": "#f07892",
   "ui-e2e-testing": "#e8c85a",
+  "release-feedback": "#d98af0",
 };
 export const FALLBACK_MARKER_COLORS = [
   "#80ed63",

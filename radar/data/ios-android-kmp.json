@@ -2,13 +2,14 @@
   "name": "iOS, Android & KMP",
   "stages": [
     { "id": "token-efficiency", "number": "01", "name": "Token Efficiency & Context Optimization" },
-    { "id": "architecture-workflows", "number": "02", "name": "Global Architecture & Workflows" },
-    { "id": "agent-memory", "number": "03", "name": "Agent Memory & Persistence" },
+    { "id": "architecture-workflows", "number": "02", "name": "Agents & Workflows" },
+    { "id": "agent-memory", "number": "03", "name": "Agent Memory & Context" },
     { "id": "kmp-testing", "number": "04", "name": "Kotlin Multiplatform & Shared Testing" },
     { "id": "kmp-agent-skills", "number": "05", "name": "KMP Agent Skills & Rules" },
     { "id": "android-testing", "number": "06", "name": "Android Automation & Testing" },
     { "id": "ios-testing", "number": "07", "name": "iOS Automation & Testing" },
-    { "id": "ui-e2e-testing", "number": "08", "name": "Generic UI & Agent E2E Testing" }
+    { "id": "ui-e2e-testing", "number": "08", "name": "Generic UI & Agent E2E Testing" },
+    { "id": "release-feedback", "number": "09", "name": "Release & Production Feedback" }
   ],
   "items": [
     {
@@ -18,7 +19,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/headroomlabs-ai/headroom",
-      "github": { "stars": 81710, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 81716, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "serena",
@@ -27,7 +28,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/oraios/serena",
-      "github": { "stars": 32051, "license": "Other", "checked": "2026-12-08" }
+      "github": { "stars": 32054, "license": "Other", "checked": "2026-12-08" }
     },
     {
       "id": "rtk",
@@ -36,7 +37,7 @@
       "stage": "token-efficiency",
       "status": "adopt",
       "url": "https://github.com/rtk-ai/rtk",
-      "github": { "stars": 89103, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 89129, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "caveman",
@@ -45,16 +46,25 @@
       "stage": "token-efficiency",
       "status": "trial",
       "url": "https://github.com/JuliusBrussee/caveman",
-      "github": { "stars": 125508, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 125539, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "asd-ste100",
+      "name": "ASD-STE100",
+      "detail": "Agent skill applying ASD-STE100 Simplified Technical English: controlled vocabulary, short active sentences, no dropped words. Clear, grammatical output for teammates and other agents; use Caveman when token cost matters more than readability.",
+      "stage": "token-efficiency",
+      "status": "trial",
+      "url": "https://github.com/AminBlg/SimpleEnglish",
+      "github": { "stars": 4829, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "matt-pocock-skills",
-      "name": "Matt Pottock Skills",
-      "detail": "Industry-standard repository defining open agent skill schema contracts.",
+      "name": "Matt Pocock Skills",
+      "detail": "Matt Pocock's personal engineering skills, such as tdd, code-review, diagnosing-bugs, to-spec, and to-tickets. Small, opinionated skills to copy and adapt.",
       "stage": "architecture-workflows",
       "status": "adopt",
       "url": "https://github.com/mattpocock/skills",
-      "github": { "stars": 342409, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 342507, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "litellm",
@@ -69,7 +79,7 @@
       "name": "Pi",
       "detail": "Terminal-based coding agent to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
-      "status": "trial",
+      "status": "assess",
       "url": "https://pi.dev/"
     },
     {
@@ -85,7 +95,7 @@
       "name": "Claude Code",
       "detail": "Agentic coding tool to evaluate for KMP development workflows.",
       "stage": "architecture-workflows",
-      "status": "trial",
+      "status": "adopt",
       "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
     },
     {
@@ -95,50 +105,122 @@
       "stage": "architecture-workflows",
       "status": "trial",
       "url": "https://github.com/awslabs/aidlc-workflows",
-      "github": { "stars": 6451, "license": "MIT-0", "checked": "2026-12-08" }
+      "github": { "stars": 6454, "license": "MIT-0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "herdr",
+      "name": "Herdr",
+      "detail": "Rust terminal multiplexer for coding agents that runs inside the existing terminal. Agents keep running in a background server, each pane shows working, blocked, or done, and agents can spawn and prompt each other through a CLI and socket API. No sandbox: what one agent sends to another pane runs with your user rights. Overlaps with Orca.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/herdrdev/herdr",
+      "github": { "stars": 54782, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "orca",
+      "name": "Orca",
+      "detail": "Desktop app for running several CLI agents in parallel (Claude Code, Codex, OpenCode, Gemini, and others) on your own subscriptions. Each task gets its own git worktree and terminal, with a diff viewer, mobile companion, and SSH runtime. Anonymous usage telemetry goes to PostHog; set ORCA_TELEMETRY_DISABLED=1. Overlaps with Herdr.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/stablyai/orca",
+      "github": { "stars": 165365, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "detail": "Workflow skill set for a full development loop: brainstorming, writing plans, test-driven development, subagent-driven execution, code review, and verification before completion. Overlaps with Matt Pocock Skills; pick one main workflow.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://github.com/obra/superpowers",
+      "github": { "stars": 334754, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "anthropic-skills",
+      "name": "Anthropic Skills",
+      "detail": "Official reference skills from Anthropic, including skill-creator for writing our own KMP skills and mcp-builder. No repository-wide license: each skill has its own, and the document skills (docx, pdf, pptx, xlsx) are source-available, not open source.",
+      "stage": "architecture-workflows",
+      "status": "adopt",
+      "url": "https://github.com/anthropics/skills",
+      "github": { "stars": 205748, "license": null, "checked": "2026-12-08" }
+    },
+    {
+      "id": "agent-skills-standard",
+      "name": "Agent Skills standard",
+      "detail": "Open specification of the SKILL.md format that Claude Code, OpenCode, and other agents load. Base for every skill on this radar; write our own skills to it.",
+      "stage": "architecture-workflows",
+      "status": "adopt",
+      "url": "https://github.com/agentskills/agentskills",
+      "github": { "stars": 27989, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "spec-kit",
+      "name": "GitHub Spec Kit",
+      "detail": "Spec-driven development toolkit: write a spec, then a plan, then tasks, then implement, with slash commands for many coding agents. Overlaps with AWS AI-DLC workflows; assess both and keep one.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/github/spec-kit",
+      "github": { "stars": 154484, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "trail-of-bits-skills",
+      "name": "Trail of Bits Skills",
+      "detail": "Security research and audit skills, such as differential-review, insecure-defaults, supply-chain-risk-auditor, and firebase-apk-scanner. Licensed CC-BY-SA-4.0, so changed skills that we share must keep that license.",
+      "stage": "architecture-workflows",
+      "status": "assess",
+      "url": "https://github.com/trailofbits/skills",
+      "github": { "stars": 8710, "license": "CC-BY-SA-4.0", "checked": "2026-12-08" }
     },
     {
       "id": "context-hub",
       "name": "Context Hub",
       "detail": "Curated, versioned API docs that agents fetch with the chub CLI to avoid hallucinated APIs. Overlaps with Context7.",
-      "stage": "architecture-workflows",
+      "stage": "agent-memory",
       "status": "assess",
       "url": "https://github.com/andrewyng/context-hub",
-      "github": { "stars": 13999, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 13997, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "context7",
       "name": "Context7",
       "detail": "MCP server that feeds agents up-to-date, version-specific library docs and code examples, to avoid outdated or hallucinated APIs.",
-      "stage": "architecture-workflows",
+      "stage": "agent-memory",
       "status": "trial",
       "url": "https://github.com/upstash/context7",
-      "github": { "stars": 66086, "license": "MIT", "checked": "2026-12-08" }
-    },
-    {
-      "id": "asd-ste100",
-      "name": "ASD-STE100",
-      "detail": "Agent skill applying ASD-STE100 Simplified Technical English: controlled vocabulary, short active sentences, no dropped words. Clear, grammatical output for teammates and other agents; use Caveman when token cost matters more than readability.",
-      "stage": "architecture-workflows",
-      "status": "trial",
-      "url": "https://github.com/AminBlg/SimpleEnglish",
-      "github": { "stars": 4826, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 66091, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "openviking",
       "name": "OpenViking",
-      "detail": "Open-source agent memory engine and context manager to trial.",
+      "detail": "Agent memory and context database with tiered, on-demand loading. Its own LoCoMo benchmark reports higher accuracy and fewer tokens; no third party has re-run it. In our sessions, auto-recall injected about 10 mostly unrelated memories (about 1,500 tokens) per prompt; raise the minimum score and lower the limit. AGPL-3.0. Local models: Ollama for extraction and embeddings cuts write cost, not the Claude tokens of injected memories.",
       "stage": "agent-memory",
-      "status": "trial",
+      "status": "assess",
       "url": "https://github.com/volcengine/OpenViking",
-      "github": { "stars": 43365, "license": "AGPL-3.0", "checked": "2026-12-08" }
+      "github": { "stars": 43372, "license": "AGPL-3.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "claude-mem",
+      "name": "claude-mem",
+      "detail": "Claude Code plugin (also OpenCode, Codex, Gemini) that records sessions, compresses them with a model, and injects relevant context into later sessions. Memory stays local in ~/.claude-mem. Compression uses model tokens; the installer pushes a paid observer, and anonymous analytics are on by default (npx claude-mem telemetry disable). Direct alternative to OpenViking. Local models: openai-compatible provider with a custom base URL (no account needed); set CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER=off to stop silent fallback to the Anthropic plan.",
+      "stage": "agent-memory",
+      "status": "assess",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "github": { "stars": 122201, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "detail": "Memory layer for agents and apps that extracts facts from conversations and retrieves them per query. Better fit for in-app features than for coding agents. Its LoCoMo token and accuracy claims are vendor-reported and disputed. Local models: Ollama or LM Studio for the LLM and embeddings.",
+      "stage": "agent-memory",
+      "status": "assess",
+      "url": "https://github.com/mem0ai/mem0",
+      "github": { "stars": 70214, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "memory-md",
       "name": "MEMORY.md",
-      "detail": "Durable project memory file to hold until a shared, governed memory layer is in place.",
+      "detail": "Claude Code built-in file memory: one fact per file and a short MEMORY.md index; the agent reads details only when needed. Keep it small and hand-curated, with only facts the repo does not show. The ETH Zurich AGENTS.md study found that generated context files add cost without better results.",
       "stage": "agent-memory",
-      "status": "hold"
+      "status": "trial"
     },
     {
       "id": "kmp-unit-test-baseline",
@@ -209,9 +291,9 @@
       "github": { "stars": 5, "license": "MIT", "checked": "2026-12-08" }
     },
     {
-      "id": "compose-test-rule-robolectric",
-      "name": "ComposeTestRule via Robolectric",
-      "detail": "Headless, fast, deterministic Compose UI testing on host machines.",
+      "id": "robolectric",
+      "name": "Robolectric",
+      "detail": "Headless, fast Android UI tests on the JVM, for Compose and native Views (Espresso). WebView does not render, so use Maestro for UI tests that involve WebViews.",
       "stage": "android-testing",
       "status": "adopt",
       "url": "https://developer.android.com/training/testing/local-tests/robolectric"
@@ -232,7 +314,7 @@
       "stage": "android-testing",
       "status": "adopt",
       "url": "https://github.com/android/skills",
-      "github": { "stars": 10922, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 10927, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "android-cli",
@@ -308,7 +390,7 @@
       "stage": "ios-testing",
       "status": "trial",
       "url": "https://github.com/meta/idb",
-      "github": { "stars": 5445, "license": "MIT", "checked": "2026-12-08" }
+      "github": { "stars": 5446, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "xcodebuildmcp",
@@ -330,7 +412,7 @@
     {
       "id": "midscene",
       "name": "Midscene.js",
-      "detail": "Black-box visual AI driver for intent-based UI checks on Android (adb) and iOS (WebDriverAgent), with any vision model. YAML tests use aiAct, aiAssert, and aiWaitFor. Every step is a model call and can vary between runs, so use it for intent checks, not regression gates.",
+      "detail": "Black-box visual AI driver for intent-based UI checks on Android (adb) and iOS (WebDriverAgent), with any vision model. YAML tests use aiAct, aiAssert, and aiWaitFor. Every step is a model call and can vary between runs, so use it for intent checks, not regression gates. Local models: any OpenAI-compatible self-hosted vision model, such as Qwen-VL or UI-TARS.",
       "stage": "ui-e2e-testing",
       "status": "trial",
       "url": "https://www.midscenejs.com/"
@@ -342,7 +424,7 @@
       "stage": "ui-e2e-testing",
       "status": "assess",
       "url": "https://github.com/mobile-next/mobile-mcp",
-      "github": { "stars": 11188, "license": "Apache-2.0", "checked": "2026-12-08" }
+      "github": { "stars": 11191, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "firebase-app-testing-agent",
@@ -351,6 +433,30 @@
       "stage": "ui-e2e-testing",
       "status": "assess",
       "url": "https://firebase.google.com/docs/app-distribution/android/app-testing-agent"
+    },
+    {
+      "id": "firebase-remote-config",
+      "name": "Firebase Remote Config",
+      "detail": "Server-side parameters and feature flags for Android and iOS apps, with conditions, staged rollouts, and A/B tests. The Firebase MCP server (npx -y firebase-tools@latest mcp --only remoteconfig) lets agents read the active template and publish or roll back versions. Publishing changes live apps, so keep a human approval step.",
+      "stage": "release-feedback",
+      "status": "adopt",
+      "url": "https://firebase.google.com/docs/remote-config"
+    },
+    {
+      "id": "firebase-crashlytics",
+      "name": "Firebase Crashlytics",
+      "detail": "Real-time crash and non-fatal reporting for Android and iOS, grouped into issues with stack traces and affected versions. The Firebase MCP server (--only crashlytics) lets agents list issues and events, pull aggregated reports, add notes, and open or close issues, so a crash can go straight into a fix workflow.",
+      "stage": "release-feedback",
+      "status": "adopt",
+      "url": "https://firebase.google.com/docs/crashlytics"
+    },
+    {
+      "id": "google-analytics-firebase",
+      "name": "Google Analytics for Firebase",
+      "detail": "Event and user-property analytics for Android and iOS, and the audience source for Remote Config conditions and A/B tests. The Firebase MCP server has no Analytics tools; agents query GA4 data through the separate, read-only Google Analytics MCP server (pipx run analytics-mcp) with run_report and run_realtime_report. Collection on our apps needs user consent.",
+      "stage": "release-feedback",
+      "status": "adopt",
+      "url": "https://firebase.google.com/docs/analytics"
     }
   ]
 }

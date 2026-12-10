@@ -34,13 +34,6 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Prepare Pages artifact
-        run: |
-          mkdir -p dist
-          cp index.html styles.css *.js dist/
-          cp ping.mp3 favicon.svg dist/
-          cp -R data dist/
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -49,7 +42,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: radar
 
   deploy:
     environment:

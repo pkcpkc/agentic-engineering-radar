@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import demoRoadmap from "../data/ai-sdlc.json";
+import demoRoadmap from "../radar/data/ai-sdlc.json";
 
 describe("app startup", () => {
   afterEach(() => {
@@ -36,7 +36,7 @@ describe("app startup", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    await import("../app.js");
+    await import("../radar/js/app.js");
 
     await vi.waitFor(() => {
       expect(document.querySelector(".radar-svg")).not.toBeNull();

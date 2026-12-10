@@ -8,10 +8,10 @@ and the `ios-android-kmp` tool and testing recommendations.
 
 ## Run locally
 
-From this directory, start a static server:
+From this directory, serve the `radar/` folder:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 -d radar
 ```
 
 Open <http://localhost:8000>. Serving over HTTP is needed because the page
@@ -29,9 +29,9 @@ npm test
 ## Check data and refresh GitHub metadata
 
 ```sh
-npm run check                                 # validate all data files, no network
-npm run github-meta                           # validate, then refresh stars and license
-node scripts/github-meta.mjs data/human.json  # refresh one file
+npm run check                                       # validate all data files, no network
+npm run github-meta                                 # validate, then refresh stars and license
+node scripts/github-meta.mjs radar/data/human.json  # refresh one file
 ```
 
 The refresh reads each item's GitHub `url`, fetches the repository from the
@@ -41,19 +41,33 @@ request fails. Set `GITHUB_TOKEN` to raise the API rate limit; otherwise the
 script uses `gh auth token` when the GitHub CLI is signed in, and falls back to
 unauthenticated requests (60 per hour).
 
-## Code structure
+## Project structure
 
-- `app.js` synchronizes the selected roadmap source with the URL and loads its data.
-- `radar-view.js` validates data and assembles the chart and item popover.
-- `radar-svg.js` builds the SVG radar; `zoom-controls.js` handles pan and zoom.
-- `roadmap.js` contains source configuration and roadmap validation; `dom.js`
+```
+radar/              static site, deployed as-is to GitHub Pages
+  index.html
+  favicon.svg
+  css/styles.css
+  js/               ES modules, entry point app.js
+  audio/ping.mp3
+  data/             roadmap JSON files and roadmap.schema.json
+scripts/            development helpers, not deployed
+tests/              Vitest suite
+```
+
+- `js/app.js` synchronizes the selected roadmap source with the URL and loads its data.
+- `js/radar-view.js` validates data and assembles the chart and item popover.
+- `js/radar-svg.js` builds the SVG radar; `js/zoom-controls.js` handles pan and zoom.
+- `js/radar-sound.js` plays the sweep ping; `js/radar-constants.js` holds layout
+  and color constants.
+- `js/roadmap.js` contains source configuration and roadmap validation; `js/dom.js`
   provides shared HTML and SVG element helpers.
 
 ## Roadmap data
 
-- Each source has a JSON file in `data/` and uses the same roadmap schema.
-  Edit `data/ai-sdlc.json` to describe your own setup.
-- `data.schema.json` defines the JSON Schema; the tests validate every
+- Each source has a JSON file in `radar/data/` and uses the same roadmap schema.
+  Edit `radar/data/ai-sdlc.json` to describe your own setup.
+- `radar/data/roadmap.schema.json` defines the JSON Schema; the tests validate every
   shipped dataset against it, and the app validates loaded data before rendering.
 - Share or bookmark a source with `#demo`, `#human`, `#claude-playbook`, or
   `#ios-android-kmp`; the dropdown and browser back/forward navigation stay in

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { formatRoadmap, parseGitHubRepo } from "../scripts/github-meta.mjs";
-import { formatStars, renderRoadmap } from "../radar-view.js";
+import { formatRoadmap, listDataFiles, parseGitHubRepo } from "../scripts/github-meta.mjs";
+import { formatStars, renderRoadmap } from "../radar/js/radar-view.js";
 
 describe("parseGitHubRepo", () => {
   it("extracts owner and repo from GitHub URLs", () => {
@@ -23,8 +23,10 @@ describe("parseGitHubRepo", () => {
 
 describe("formatRoadmap", () => {
   it("reproduces every shipped data file byte for byte", () => {
-    for (const file of readdirSync("data")) {
-      const source = readFileSync(`data/${file}`, "utf8");
+    const files = listDataFiles();
+    expect(files).toHaveLength(4);
+    for (const file of files) {
+      const source = readFileSync(file, "utf8");
       expect(formatRoadmap(JSON.parse(source))).toBe(source);
     }
   });

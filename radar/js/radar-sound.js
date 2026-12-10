@@ -1,4 +1,4 @@
-const PING_URL = new URL("./ping.mp3", import.meta.url);
+const PING_URL = new URL("../audio/ping.mp3", import.meta.url);
 const audioByWindow = new WeakMap();
 
 function getSonarAudio(animationWindow) {

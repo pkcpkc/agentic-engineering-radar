@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import Ajv from "ajv";
-import demoRoadmap from "../data/ai-sdlc.json";
-import claudeRoadmap from "../data/claude-playbook.json";
-import humanRoadmap from "../data/human.json";
-import kmpRoadmap from "../data/ios-android-kmp.json";
-import roadmapSchema from "../data.schema.json";
+import demoRoadmap from "../radar/data/ai-sdlc.json";
+import claudeRoadmap from "../radar/data/claude-playbook.json";
+import humanRoadmap from "../radar/data/human.json";
+import kmpRoadmap from "../radar/data/ios-android-kmp.json";
+import roadmapSchema from "../radar/data/roadmap.schema.json";
 import {
   ROADMAP_SOURCES,
   resolveRoadmapSource,
   validateRoadmap,
-} from "../roadmap.js";
+} from "../radar/js/roadmap.js";
 
 const validateRoadmapSchema = new Ajv().compile(roadmapSchema);
 
@@ -44,11 +44,11 @@ describe("validateRoadmap", () => {
         JSON.stringify(validateRoadmapSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRoadmap.items).toHaveLength(40);
+    expect(kmpRoadmap.items).toHaveLength(52);
     expect(kmpRoadmap.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
-        name: "Matt Pottock Skills",
+        name: "Matt Pocock Skills",
         status: "adopt",
       }),
     );
@@ -57,7 +57,7 @@ describe("validateRoadmap", () => {
         id: "memory-md",
         name: "MEMORY.md",
         stage: "agent-memory",
-        status: "hold",
+        status: "trial",
       }),
     );
   });
