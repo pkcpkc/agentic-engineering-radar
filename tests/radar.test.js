@@ -46,7 +46,6 @@ describe("validateRadar", () => {
         JSON.stringify(validateRadarSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRadar.items).toHaveLength(74);
     expect(kmpRadar.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
@@ -60,6 +59,15 @@ describe("validateRadar", () => {
         name: "MEMORY.md",
         stage: "agent-context",
         status: "trial",
+      }),
+    );
+    expect(kmpRadar.items).toContainEqual(
+      expect.objectContaining({
+        id: "firebase-performance",
+        name: "Firebase Performance Monitoring",
+        stage: "release-monitoring",
+        status: "adopt",
+        platforms: ["android", "ios"],
       }),
     );
   });

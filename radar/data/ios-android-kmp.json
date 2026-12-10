@@ -704,6 +704,15 @@
       "status": "adopt",
       "platforms": ["android","ios"],
       "url": "https://firebase.google.com/docs/analytics"
+    },
+    {
+      "id": "firebase-performance",
+      "name": "Firebase Performance Monitoring",
+      "detail": "App performance monitoring for Android and iOS, with automatic traces for HTTP requests, screen rendering, and app startup, plus custom code traces and attributes for measuring specific user flows. KMP apps get it through the native Firebase SDKs (Gradle plugin for Android, CocoaPods or SPM for iOS), so shared Kotlin logic is measured on both platforms. The Firebase MCP server has no Performance tools; agents read metrics from the console or REST API.",
+      "stage": "release-monitoring",
+      "status": "adopt",
+      "platforms": ["android","ios"],
+      "url": "https://firebase.google.com/docs/perf-mon"
     }
   ]
 }

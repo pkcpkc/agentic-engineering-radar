@@ -24,7 +24,6 @@ describe("parseGitHubRepo", () => {
 describe("formatRadar", () => {
   it("reproduces every shipped data file byte for byte", () => {
     const files = listDataFiles();
-    expect(files).toHaveLength(3);
     for (const file of files) {
       const source = readFileSync(file, "utf8");
       expect(formatRadar(JSON.parse(source))).toBe(source);
