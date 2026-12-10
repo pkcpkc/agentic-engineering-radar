@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "github-meta": "node scripts/github-meta.mjs",
+    "check": "node scripts/github-meta.mjs --check"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

@@ -21,6 +21,24 @@ export function resolveRoadmapSource(requestedSource) {
   return Object.hasOwn(ROADMAP_SOURCES, source) ? source : "demo";
 }
 
+function isGitHubRepoUrl(value) {
+  return typeof value === "string" && /^https:\/\/(www\.)?github\.com\/[^/]+\/[^/]+/.test(value);
+}
+
+function isValidGitHubMeta(value) {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    !Array.isArray(value) &&
+    Object.keys(value).every((key) => ["stars", "license", "checked"].includes(key)) &&
+    Number.isInteger(value.stars) &&
+    value.stars >= 0 &&
+    (value.license === null || (typeof value.license === "string" && value.license !== "")) &&
+    typeof value.checked === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value.checked)
+  );
+}
+
 function isValidExternalUrl(value) {
   try {
     return ["http:", "https:"].includes(new URL(value).protocol);
@@ -63,7 +81,7 @@ export function validateRoadmap(data) {
     if (
       !item ||
       Object.keys(item).some(
-        (key) => !["id", "name", "detail", "stage", "status", "url"].includes(key),
+        (key) => !["id", "name", "detail", "stage", "status", "url", "github"].includes(key),
       ) ||
       typeof item.id !== "string" ||
       !item.id ||
@@ -75,7 +93,8 @@ export function validateRoadmap(data) {
       !stageIds.has(item.stage) ||
       itemIds.has(item.id) ||
       !STATUSES.includes(item.status) ||
-      (item.url !== undefined && !isValidExternalUrl(item.url))
+      (item.url !== undefined && !isValidExternalUrl(item.url)) ||
+      (item.github !== undefined && (!isGitHubRepoUrl(item.url) || !isValidGitHubMeta(item.github)))
     ) {
       throw new Error(`Invalid roadmap item: ${item?.id || "(missing id)"}.`);
     }

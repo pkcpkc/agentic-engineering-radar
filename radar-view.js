@@ -3,6 +3,19 @@ import { validateRoadmap } from "./roadmap.js";
 import { createRadarSvg } from "./radar-svg.js";
 import { attachZoomControls } from "./zoom-controls.js";
 
+export function formatStars(stars) {
+  if (stars < 1000) return String(stars);
+  const thousands = stars / 1000;
+  return `${thousands < 100 ? thousands.toFixed(1).replace(/\.0$/, "") : Math.round(thousands)}k`;
+}
+
+function createRepoMeta(github) {
+  const parts = [`★ ${formatStars(github.stars)}`, github.license ?? "No license"];
+  const meta = createElement("p", "popover-meta", parts.join(" · "));
+  meta.title = `GitHub stars and license, checked ${github.checked}`;
+  return meta;
+}
+
 function createHoverCard(item) {
   const card = createElement("aside", "radar-item-popover");
   card.setAttribute("aria-live", "polite");
@@ -20,6 +33,7 @@ function createHoverCard(item) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     card.append(link);
+    if (item.github) card.append(createRepoMeta(item.github));
   }
   return card;
 }

@@ -14,7 +14,8 @@
       "detail": "Connects Jira, GitHub, GitLab, Linear, Azure DevOps, Shortcut, ClickUp, or a local SQLite tracker for work intake.",
       "stage": "planning",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "project-context",
@@ -22,7 +23,8 @@
       "detail": "Connects tracker issues, Notion, Figma, and Amplitude, with cross-source search and codebase indexing for agent context.",
       "stage": "design",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "claude-code-agents",
@@ -30,7 +32,8 @@
       "detail": "Runs Claude Code in isolated containers and provides skills, agents, and live monitoring.",
       "stage": "build",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "lifecycle-skills",
@@ -38,7 +41,8 @@
       "detail": "Guided workflows cover ideation, readiness, planning, execution, review, completion, and bug or security analysis.",
       "stage": "build",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "secure-agent-workspace",
@@ -46,7 +50,8 @@
       "detail": "Devcontainers isolate execution; secret redaction, vault-resolved credentials, and an HTTPS proxy govern access.",
       "stage": "build",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "review-and-fixes",
@@ -54,7 +59,8 @@
       "detail": "Includes agent review and security workflows, multi-agent bug finding, and optional end-to-end bug fixing.",
       "stage": "quality",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "policies-and-audit",
@@ -62,7 +68,8 @@
       "detail": "Declarative policies can block or confirm agent operations, with actions recorded in an audit trail.",
       "stage": "quality",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "pipeline-board",
@@ -70,7 +77,8 @@
       "detail": "A desktop workflow board triggers pipelines that build, review, and ship changes, including GitHub pull-request workflows.",
       "stage": "delivery",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "agent-activity",
@@ -78,7 +86,8 @@
       "detail": "Tracks agent activity, token usage, pipeline state, and per-ticket cost and time.",
       "stage": "delivery",
       "status": "adopt",
-      "url": "https://github.com/gethuman-sh/human"
+      "url": "https://github.com/gethuman-sh/human",
+      "github": { "stars": 68, "license": "MIT", "checked": "2026-12-08" }
     }
   ]
 }

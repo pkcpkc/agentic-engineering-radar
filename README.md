@@ -26,6 +26,21 @@ npm install
 npm test
 ```
 
+## Check data and refresh GitHub metadata
+
+```sh
+npm run check                                 # validate all data files, no network
+npm run github-meta                           # validate, then refresh stars and license
+node scripts/github-meta.mjs data/human.json  # refresh one file
+```
+
+The refresh reads each item's GitHub `url`, fetches the repository from the
+GitHub API, and writes the `github` object in place. It warns when a
+repository has moved or is archived, and keeps the previous values when a
+request fails. Set `GITHUB_TOKEN` to raise the API rate limit; otherwise the
+script uses `gh auth token` when the GitHub CLI is signed in, and falls back to
+unauthenticated requests (60 per hour).
+
 ## Code structure
 
 - `app.js` synchronizes the selected roadmap source with the URL and loads its data.
@@ -49,6 +64,11 @@ npm test
 - Add an optional `url` to an item to show a link to its software in the hover
   card. The selected source's reference URL appears below the data-source
   selector, if it has one. Links open in a new tab.
+- Items with a GitHub repository `url` can carry a `github` object with the
+  repository's `stars`, `license` (SPDX id, `"Other"`, or `null`), and the
+  `checked` date. The hover card shows it below the link, for example
+  `★ 16.6k · Apache-2.0`. Do not edit it by hand; refresh it with the helper
+  script below.
 - Item names remain visible beside their radar points, following each point's
   radial direction outward. Labels flip on the lower half of the radar to stay
   readable. Hover a point or

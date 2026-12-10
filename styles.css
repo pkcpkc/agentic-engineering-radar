@@ -431,6 +431,12 @@ h1 span {
   text-underline-offset: 2px;
 }
 
+.popover-meta {
+  margin: 4px 0 0;
+  color: #a4bf9e;
+  font: 500 10px var(--mono);
+}
+
 .item-status {
   display: inline-block;
   margin-top: 4px;

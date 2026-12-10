@@ -73,7 +73,8 @@
       "detail": "Example MCP integration for repository and pull-request workflows.",
       "stage": "build",
       "status": "trial",
-      "url": "https://github.com/github/github-mcp-server"
+      "url": "https://github.com/github/github-mcp-server",
+      "github": { "stars": 35071, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "coding-agents",

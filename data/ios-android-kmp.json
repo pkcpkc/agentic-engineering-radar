@@ -14,18 +14,20 @@
     {
       "id": "headroom",
       "name": "Headroom",
-      "detail": "Reversible, cache-aware proxy compression layer that automatically handles Serena setup.",
+      "detail": "Reversible, cache-aware compression of tool output, files, logs, and history before they reach the model. Runs as a proxy, agent wrapper, library, or MCP server, and can optionally install Serena. Telemetry is on by default; set HEADROOM_BEACON=off.",
       "stage": "token-efficiency",
       "status": "adopt",
-      "url": "https://github.com/headroomlabs-ai/headroom"
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "github": { "stars": 81710, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "serena",
       "name": "Serena",
-      "detail": "Semantic code navigation and IDE-level symbol retrieval via MCP, installed and managed through Headroom instead of duplicative code-graph or token-saving tools.",
+      "detail": "Semantic code navigation and IDE-level symbol retrieval via MCP, so agents read symbols instead of whole files. Can be installed through Headroom with --code-memory serena.",
       "stage": "token-efficiency",
       "status": "adopt",
-      "url": "https://github.com/oraios/serena"
+      "url": "https://github.com/oraios/serena",
+      "github": { "stars": 32051, "license": "Other", "checked": "2026-12-08" }
     },
     {
       "id": "rtk",
@@ -33,15 +35,17 @@
       "detail": "Hook-based Rust tool for filtering and trimming heavy shell command output, including git, build tools, and tests, before it reaches agent context.",
       "stage": "token-efficiency",
       "status": "adopt",
-      "url": "https://github.com/rtk-ai/rtk"
+      "url": "https://github.com/rtk-ai/rtk",
+      "github": { "stars": 89103, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "caveman",
       "name": "Caveman",
-      "detail": "Skill and proxy layer using concise output prompting in lite or full mode to reduce LLM response token costs.",
+      "detail": "Agent skill that makes responses terse to cut output tokens, with /caveman and /ultracave levels. An optional local proxy exists; use the skill alone when Headroom is the proxy.",
       "stage": "token-efficiency",
       "status": "trial",
-      "url": "https://github.com/JuliusBrussee/caveman"
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "github": { "stars": 125508, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "matt-pocock-skills",
@@ -49,7 +53,8 @@
       "detail": "Industry-standard repository defining open agent skill schema contracts.",
       "stage": "architecture-workflows",
       "status": "adopt",
-      "url": "https://github.com/mattpocock/skills"
+      "url": "https://github.com/mattpocock/skills",
+      "github": { "stars": 342409, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "litellm",
@@ -89,15 +94,35 @@
       "detail": "Production-oriented enterprise lifecycle workflows for multi-step agent coding.",
       "stage": "architecture-workflows",
       "status": "trial",
-      "url": "https://github.com/awslabs/aidlc-workflows"
+      "url": "https://github.com/awslabs/aidlc-workflows",
+      "github": { "stars": 6451, "license": "MIT-0", "checked": "2026-12-08" }
     },
     {
       "id": "context-hub",
       "name": "Context Hub",
-      "detail": "Context compression and context-window optimization utilities to assess.",
+      "detail": "Curated, versioned API docs that agents fetch with the chub CLI to avoid hallucinated APIs. Overlaps with Context7.",
       "stage": "architecture-workflows",
       "status": "assess",
-      "url": "https://github.com/andrewyng/context-hub"
+      "url": "https://github.com/andrewyng/context-hub",
+      "github": { "stars": 13999, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "detail": "MCP server that feeds agents up-to-date, version-specific library docs and code examples, to avoid outdated or hallucinated APIs.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://github.com/upstash/context7",
+      "github": { "stars": 66086, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "asd-ste100",
+      "name": "ASD-STE100",
+      "detail": "Agent skill applying ASD-STE100 Simplified Technical English: controlled vocabulary, short active sentences, no dropped words. Clear, grammatical output for teammates and other agents; use Caveman when token cost matters more than readability.",
+      "stage": "architecture-workflows",
+      "status": "trial",
+      "url": "https://github.com/AminBlg/SimpleEnglish",
+      "github": { "stars": 4826, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "openviking",
@@ -105,7 +130,8 @@
       "detail": "Open-source agent memory engine and context manager to trial.",
       "stage": "agent-memory",
       "status": "trial",
-      "url": "https://github.com/volcengine/OpenViking"
+      "url": "https://github.com/volcengine/OpenViking",
+      "github": { "stars": 43365, "license": "AGPL-3.0", "checked": "2026-12-08" }
     },
     {
       "id": "memory-md",
@@ -115,44 +141,12 @@
       "status": "hold"
     },
     {
-      "id": "roborazzi",
-      "name": "Roborazzi",
-      "detail": "Fast JVM snapshot testing for Compose Multiplatform.",
-      "stage": "kmp-testing",
-      "status": "adopt",
-      "url": "https://github.com/takahirom/roborazzi"
-    },
-    {
-      "id": "compose-multiplatform-ui-testing",
-      "name": "Compose Multiplatform UI Testing",
-      "detail": "Official JetBrains cross-platform UI test framework using ComposeUiTest.",
-      "stage": "kmp-testing",
-      "status": "adopt",
-      "url": "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-test.html"
-    },
-    {
-      "id": "turbine",
-      "name": "Turbine",
-      "detail": "De facto standard library for testing Kotlin Coroutines Flow streams.",
-      "stage": "kmp-testing",
-      "status": "adopt",
-      "url": "https://github.com/cashapp/turbine"
-    },
-    {
-      "id": "kotlin-test",
-      "name": "Kotlin Standard Test Library",
-      "detail": "Core assertion library for multiplatform code.",
+      "id": "kmp-unit-test-baseline",
+      "name": "KMP unit test baseline",
+      "detail": "Default shared-code test stack: kotlin.test for assertions, kotlinx-coroutines-test for virtual time, and Turbine for Flow testing.",
       "stage": "kmp-testing",
       "status": "adopt",
       "url": "https://kotlinlang.org/api/latest/kotlin.test/"
-    },
-    {
-      "id": "kotlinx-coroutines-test",
-      "name": "kotlinx.coroutines-test",
-      "detail": "Standard execution control for virtual time and coroutine dispatcher testing.",
-      "stage": "kmp-testing",
-      "status": "adopt",
-      "url": "https://github.com/Kotlin/kotlinx.coroutines/tree/master/kotlinx-coroutines-test"
     },
     {
       "id": "ktor-mock-engine",
@@ -176,7 +170,7 @@
       "detail": "Fast local database testing without platform emulator overhead.",
       "stage": "kmp-testing",
       "status": "adopt",
-      "url": "https://www.google.com/search?q=https://cashapp.github.io/sqldelight/2.0.2/common/testing/"
+      "url": "https://sqldelight.github.io/sqldelight/latest/multiplatform_sqlite/"
     },
     {
       "id": "kmp-agent-skills",
@@ -184,7 +178,8 @@
       "detail": "Comprehensive KMP-tailored agent skill set to trial.",
       "stage": "kmp-agent-skills",
       "status": "trial",
-      "url": "https://github.com/ronjunevaldoz/kmp-agent-skills"
+      "url": "https://github.com/ronjunevaldoz/kmp-agent-skills",
+      "github": { "stars": 7, "license": "Other", "checked": "2026-12-08" }
     },
     {
       "id": "jetbrains-skills",
@@ -192,7 +187,8 @@
       "detail": "Official JetBrains skills repository for IDE and Kotlin tooling.",
       "stage": "kmp-agent-skills",
       "status": "adopt",
-      "url": "https://github.com/JetBrains/skills"
+      "url": "https://github.com/JetBrains/skills",
+      "github": { "stars": 408, "license": null, "checked": "2026-12-08" }
     },
     {
       "id": "kmp-skills-by-filip",
@@ -200,7 +196,8 @@
       "detail": "Production rules for KMP architecture and anti-pattern prevention.",
       "stage": "kmp-agent-skills",
       "status": "trial",
-      "url": "https://github.com/filippkowalski/kmp-skills-by-filip"
+      "url": "https://github.com/filippkowalski/kmp-skills-by-filip",
+      "github": { "stars": 1, "license": "Other", "checked": "2026-12-08" }
     },
     {
       "id": "iammohdzaki-kmp-skills",
@@ -208,7 +205,8 @@
       "detail": "Emerging community rules for multiplatform workflow patterns to assess.",
       "stage": "kmp-agent-skills",
       "status": "assess",
-      "url": "https://github.com/iammohdzaki/kmp-skills"
+      "url": "https://github.com/iammohdzaki/kmp-skills",
+      "github": { "stars": 5, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "compose-test-rule-robolectric",
@@ -216,23 +214,42 @@
       "detail": "Headless, fast, deterministic Compose UI testing on host machines.",
       "stage": "android-testing",
       "status": "adopt",
-      "url": "https://www.google.com/search?q=https://developer.android.com/develop/ui/compose/testing%23robolectric"
+      "url": "https://developer.android.com/training/testing/local-tests/robolectric"
+    },
+    {
+      "id": "roborazzi",
+      "name": "Roborazzi",
+      "detail": "Fast, headless Robolectric screenshot testing for Jetpack Compose, giving agents a visual check they can run without a device or emulator.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://github.com/takahirom/roborazzi",
+      "github": { "stars": 1099, "license": "Apache-2.0", "checked": "2026-12-08" }
     },
     {
       "id": "android-skills",
       "name": "Android Skills",
-      "detail": "Official Google Android agent skills.",
+      "detail": "Official Google Android agent skills, installed via Android CLI. The testing-setup skill builds a test strategy and screenshot tests.",
       "stage": "android-testing",
       "status": "adopt",
-      "url": "https://github.com/android/skills"
+      "url": "https://github.com/android/skills",
+      "github": { "stars": 10922, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "android-cli",
+      "name": "Android CLI",
+      "detail": "Official Google agent-first CLI: build, install, and run apps, manage emulators, inspect and drive device screens, render Compose previews without a device, and test with Journeys. Counterpart to Xcode External Agent Access; Journeys overlaps with Maestro. Usage metrics are on by default; pass --no-metrics.",
+      "stage": "android-testing",
+      "status": "adopt",
+      "url": "https://developer.android.com/tools/agents/android-cli"
     },
     {
       "id": "android-adb-skill",
       "name": "Android ADB Skill",
-      "detail": "Lightweight ADB automation skill designed for agents.",
+      "detail": "Lightweight ADB automation skill designed for agents. Early stage, and its CI uses fake adb binaries; much of it overlaps with Android CLI.",
       "stage": "android-testing",
-      "status": "adopt",
-      "url": "https://github.com/amit-nayar/android-adb-skill"
+      "status": "trial",
+      "url": "https://github.com/amit-nayar/android-adb-skill",
+      "github": { "stars": 37, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "android-adb",
@@ -245,15 +262,15 @@
     {
       "id": "compose-screenshot-testing",
       "name": "Compose Screenshot Testing",
-      "detail": "Official native screenshot testing runner integrated with Android Gradle Plugin.",
+      "detail": "Google's preview-based screenshot testing via AGP test suites; alternative to Roborazzi. Experimental and requires AGP 9.5 alpha.",
       "stage": "android-testing",
-      "status": "trial",
-      "url": "https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites?hl=de"
+      "status": "assess",
+      "url": "https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites"
     },
     {
       "id": "xcode-agent-access",
       "name": "Xcode External Agent Access",
-      "detail": "Official Apple Xcode CLI integration surface, including xcrun agent skills.",
+      "detail": "Official Xcode MCP server (Xcode 26.3+) via xcrun mcpbridge, with about 20 tools for files, builds, tests, diagnostics, and previews. Needs a running Xcode with the project open; strict MCP clients may need a wrapper.",
       "stage": "ios-testing",
       "status": "adopt",
       "url": "https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode"
@@ -264,15 +281,17 @@
       "detail": "Snapshot testing framework for SwiftUI and native UIKit screens.",
       "stage": "ios-testing",
       "status": "adopt",
-      "url": "https://github.com/pointfreeco/swift-snapshot-testing"
+      "url": "https://github.com/pointfreeco/swift-snapshot-testing",
+      "github": { "stars": 4404, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "ios-simulator-skill",
       "name": "iOS Simulator Skill",
-      "detail": "Agent skill wrapper around simctl.",
+      "detail": "Agent skill for builds and simulator automation: wraps xcodebuild and simctl, and drives taps, swipes, and typing through idb with accessibility-based navigation. Needs Xcode 26+, macOS 15+, Python 3.12+, and Apple silicon.",
       "stage": "ios-testing",
       "status": "adopt",
-      "url": "https://github.com/conorluddy/ios-simulator-skill"
+      "url": "https://github.com/conorluddy/ios-simulator-skill",
+      "github": { "stars": 1354, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "xcuitest",
@@ -285,15 +304,25 @@
     {
       "id": "idb",
       "name": "idb",
-      "detail": "On hold due to a slower maintenance cycle; prefer native Xcode agent tooling such as simctl and xcrun.",
+      "detail": "Meta's iOS device and simulator automation CLI (now meta/idb). Prefer simctl and xcrun mcpbridge for direct control. Use it as the input layer of the iOS Simulator Skill, not as a standalone tool.",
       "stage": "ios-testing",
-      "status": "hold",
-      "url": "https://github.com/meta/idb"
+      "status": "trial",
+      "url": "https://github.com/meta/idb",
+      "github": { "stars": 5445, "license": "MIT", "checked": "2026-12-08" }
+    },
+    {
+      "id": "xcodebuildmcp",
+      "name": "XcodeBuildMCP",
+      "detail": "Sentry's MCP server and CLI (renamed MobileBuildMCP) for iOS and macOS builds, tests, simulators, devices, and log capture. Overlaps with Xcode External Agent Access and the iOS Simulator Skill.",
+      "stage": "ios-testing",
+      "status": "assess",
+      "url": "https://github.com/getsentry/MobileBuildMCP",
+      "github": { "stars": 6631, "license": "MIT", "checked": "2026-12-08" }
     },
     {
       "id": "maestro",
       "name": "Maestro",
-      "detail": "Cross-platform, deterministic mobile end-to-end UI automation.",
+      "detail": "Cross-platform, deterministic end-to-end UI automation for Android, iOS, and web, with YAML flows that agents can write for CI. The CLI includes an MCP server (maestro mcp). No physical iOS devices yet; overlaps with Android CLI Journeys.",
       "stage": "ui-e2e-testing",
       "status": "adopt",
       "url": "https://maestro.dev/"
@@ -301,10 +330,27 @@
     {
       "id": "midscene",
       "name": "Midscene.js",
-      "detail": "Black-box visual AI driver for intent-based UI assertions.",
+      "detail": "Black-box visual AI driver for intent-based UI checks on Android (adb) and iOS (WebDriverAgent), with any vision model. YAML tests use aiAct, aiAssert, and aiWaitFor. Every step is a model call and can vary between runs, so use it for intent checks, not regression gates.",
       "stage": "ui-e2e-testing",
       "status": "trial",
       "url": "https://www.midscenejs.com/"
+    },
+    {
+      "id": "mobile-mcp",
+      "name": "Mobile MCP",
+      "detail": "MCP server that drives Android and iOS apps from the native accessibility tree, on simulators, emulators, and real devices. Overlaps with maestro mcp, Android CLI, and the iOS Simulator Skill; maintained by a vendor that sells cloud devices.",
+      "stage": "ui-e2e-testing",
+      "status": "assess",
+      "url": "https://github.com/mobile-next/mobile-mcp",
+      "github": { "stars": 11188, "license": "Apache-2.0", "checked": "2026-12-08" }
+    },
+    {
+      "id": "firebase-app-testing-agent",
+      "name": "Firebase App Testing Agent",
+      "detail": "Gemini agent in Firebase App Distribution that runs natural-language test goals from YAML or the console. Preview, Android only, no FLAG_SECURE screens, and actions can vary between runs. Free quota of 200 tests per month per project.",
+      "stage": "ui-e2e-testing",
+      "status": "assess",
+      "url": "https://firebase.google.com/docs/app-distribution/android/app-testing-agent"
     }
   ]
 }

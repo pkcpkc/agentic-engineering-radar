@@ -44,7 +44,7 @@ describe("validateRoadmap", () => {
         JSON.stringify(validateRoadmapSchema.errors),
       ).toBe(true);
     }
-    expect(kmpRoadmap.items).toHaveLength(37);
+    expect(kmpRoadmap.items).toHaveLength(40);
     expect(kmpRoadmap.items).toContainEqual(
       expect.objectContaining({
         id: "matt-pocock-skills",
@@ -93,6 +93,27 @@ describe("validateRoadmap", () => {
     );
   });
 
+  it("applies the same GitHub metadata rules in the schema and the validator", () => {
+    const meta = { stars: 1200, license: null, checked: "2026-12-08" };
+    const cases = [
+      [{ url: "https://github.com/owner/tool", github: meta }, true],
+      [{ github: meta }, false],
+      [{ url: "https://example.com/tool", github: meta }, false],
+      [{ url: "https://github.com/owner/tool", github: { ...meta, stars: 1.5 } }, false],
+      [{ url: "https://github.com/owner/tool", github: { ...meta, checked: "08.12.2026" } }, false],
+      [{ url: "https://github.com/owner/tool", github: { stars: 1, license: "MIT" } }, false],
+    ];
+
+    for (const [fields, valid] of cases) {
+      const roadmap = validRoadmap();
+      Object.assign(roadmap.items[0], fields);
+
+      expect(validateRoadmapSchema(roadmap)).toBe(valid);
+      if (valid) expect(validateRoadmap(roadmap)).toBe(roadmap);
+      else expect(() => validateRoadmap(roadmap)).toThrow("Invalid roadmap item:");
+    }
+  });
+
   it("rejects schema items with missing required fields", () => {
     const roadmap = validRoadmap();
     delete roadmap.items[0].detail;
@@ -106,6 +127,28 @@ describe("validateRoadmap", () => {
     ["missing stage", (item) => (item.stage = "unknown")],
     ["duplicate id", (item, roadmap) => roadmap.items.push({ ...item })],
     ["unsafe URL scheme", (item) => (item.url = "javascript:alert(1)")],
+    ["GitHub metadata without a url", (item) => (item.github = { stars: 1, license: "MIT", checked: "2026-12-08" })],
+    [
+      "GitHub metadata on a non-GitHub url",
+      (item) => {
+        item.url = "https://example.com/tool";
+        item.github = { stars: 1, license: "MIT", checked: "2026-12-08" };
+      },
+    ],
+    [
+      "negative GitHub stars",
+      (item) => {
+        item.url = "https://github.com/owner/tool";
+        item.github = { stars: -1, license: "MIT", checked: "2026-12-08" };
+      },
+    ],
+    [
+      "unknown GitHub metadata field",
+      (item) => {
+        item.url = "https://github.com/owner/tool";
+        item.github = { stars: 1, license: "MIT", checked: "2026-12-08", forks: 2 };
+      },
+    ],
     ["relative URL", (item) => (item.url = "/tooling")],
     ["empty item", (_item, roadmap) => (roadmap.items[0] = null)],
   ])("rejects items with %s", (_description, modifyItem) => {
